@@ -1,0 +1,538 @@
+/* ==========================================================================
+   EMBY FLEXOKI THEME (v1.0)
+   Based on Steph Ango's Flexoki color palette
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. FLEXOKI BASE PALETTE (Do not edit)
+   -------------------------------------------------------------------------- */
+:root {
+  --font-content: -apple-system, BlinkMacSystemFont, "Inter", "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "Cascadia Code", "IBM Plex Mono", "Roboto Mono", monospace;
+
+  --flexoki-black: #100F0F;
+  --flexoki-black-rgb: 16, 15, 15;
+  --flexoki-paper: #FFFCF0;
+  --flexoki-paper-rgb: 255, 252, 240;
+
+  --flexoki-50: #F2F0E5;
+  --flexoki-100: #E6E4D9;
+  --flexoki-150: #DAD8CE;
+  --flexoki-200: #CECDC3;
+  --flexoki-300: #B7B5AC;
+  --flexoki-400: #9F9D96;
+  --flexoki-500: #878580;
+  --flexoki-600: #6F6E69;
+  --flexoki-700: #575653;
+  --flexoki-800: #403E3C;
+  --flexoki-850: #343331;
+  --flexoki-900: #282726;
+  --flexoki-950: #1C1B1A;
+
+  /* Red */
+  --flexoki-red-50: #FFE1D5;
+  --flexoki-red-100: #FFCABB;
+  --flexoki-red-400: #D14D41;
+  --flexoki-red-500: #C03E35;
+  --flexoki-red-600: #AF3029;
+  --flexoki-red-900: #3E1715;
+  --flexoki-red-950: #261312;
+
+  /* Orange */
+  --flexoki-orange-50: #FFE7CE;
+  --flexoki-orange-100: #FED3AF;
+  --flexoki-orange-400: #DA702C;
+  --flexoki-orange-500: #CB6120;
+  --flexoki-orange-600: #BC5215;
+  --flexoki-orange-900: #40200D;
+  --flexoki-orange-950: #27180E;
+
+  /* Purple */
+  --flexoki-purple-50: #F0EAEC;
+  --flexoki-purple-100: #E2D9E9;
+  --flexoki-purple-400: #8B7EC8;
+  --flexoki-purple-500: #735EB5;
+  --flexoki-purple-600: #5E409D;
+  --flexoki-purple-900: #261C39;
+  --flexoki-purple-950: #1A1623;
+
+  /* Cyan */
+  --flexoki-cyan-50: #DDF1E4;
+  --flexoki-cyan-100: #BFE8D9;
+  --flexoki-cyan-400: #3AA99F;
+  --flexoki-cyan-500: #2F968D;
+  --flexoki-cyan-600: #24837B;
+  --flexoki-cyan-900: #122F2C;
+  --flexoki-cyan-950: #101F1D;
+
+  /* Status Colors */
+  --flexoki-green-400: #879A39;
+  --flexoki-green-600: #66800B;
+  --flexoki-yellow-400: #D0A215;
+  --flexoki-yellow-600: #AD8301;
+}
+
+/* --------------------------------------------------------------------------
+   2. THEME VARIATIONS (Uncomment ONLY ONE block below)
+   -------------------------------------------------------------------------- */
+
+/* === OPTION 1: CYAN + DARK (DEFAULT ACTIVE) === */
+:root {
+  color-scheme: dark;
+  --bg-primary: var(--flexoki-black);
+  --bg-secondary: var(--flexoki-950);
+  --bg-elevated: var(--flexoki-900);
+  --bg-header: rgba(16, 15, 15, 0.88);
+  --ui-border: var(--flexoki-850);
+  --ui-hover: var(--flexoki-800);
+  --tx-normal: var(--flexoki-200);
+  --tx-muted: var(--flexoki-500);
+  --tx-faint: var(--flexoki-700);
+  --accent: var(--flexoki-cyan-400);
+  --accent-hover: var(--flexoki-cyan-500);
+  --accent-subtle: var(--flexoki-cyan-950);
+  --accent-tx: var(--flexoki-black);
+  --badge-watched: var(--flexoki-green-400);
+}
+
+/* === OPTION 2: CYAN + LIGHT === */
+/*
+:root {
+  color-scheme: light;
+  --bg-primary: var(--flexoki-paper);
+  --bg-secondary: var(--flexoki-50);
+  --bg-elevated: var(--flexoki-100);
+  --bg-header: rgba(255, 252, 240, 0.90);
+  --ui-border: var(--flexoki-150);
+  --ui-hover: var(--flexoki-200);
+  --tx-normal: var(--flexoki-black);
+  --tx-muted: var(--flexoki-600);
+  --tx-faint: var(--flexoki-300);
+  --accent: var(--flexoki-cyan-600);
+  --accent-hover: var(--flexoki-cyan-500);
+  --accent-subtle: var(--flexoki-cyan-50);
+  --accent-tx: var(--flexoki-paper);
+  --badge-watched: var(--flexoki-green-600);
+}
+*/
+
+/* === OPTION 3: RED + DARK === */
+/*
+:root {
+  color-scheme: dark;
+  --bg-primary: var(--flexoki-black);
+  --bg-secondary: var(--flexoki-950);
+  --bg-elevated: var(--flexoki-900);
+  --bg-header: rgba(16, 15, 15, 0.88);
+  --ui-border: var(--flexoki-850);
+  --ui-hover: var(--flexoki-800);
+  --tx-normal: var(--flexoki-200);
+  --tx-muted: var(--flexoki-500);
+  --tx-faint: var(--flexoki-700);
+  --accent: var(--flexoki-red-400);
+  --accent-hover: var(--flexoki-red-500);
+  --accent-subtle: var(--flexoki-red-950);
+  --accent-tx: var(--flexoki-paper);
+  --badge-watched: var(--flexoki-green-400);
+}
+*/
+
+/* === OPTION 4: RED + LIGHT === */
+/*
+:root {
+  color-scheme: light;
+  --bg-primary: var(--flexoki-paper);
+  --bg-secondary: var(--flexoki-50);
+  --bg-elevated: var(--flexoki-100);
+  --bg-header: rgba(255, 252, 240, 0.90);
+  --ui-border: var(--flexoki-150);
+  --ui-hover: var(--flexoki-200);
+  --tx-normal: var(--flexoki-black);
+  --tx-muted: var(--flexoki-600);
+  --tx-faint: var(--flexoki-300);
+  --accent: var(--flexoki-red-600);
+  --accent-hover: var(--flexoki-red-500);
+  --accent-subtle: var(--flexoki-red-50);
+  --accent-tx: var(--flexoki-paper);
+  --badge-watched: var(--flexoki-green-600);
+}
+*/
+
+/* === OPTION 5: ORANGE + DARK === */
+/*
+:root {
+  color-scheme: dark;
+  --bg-primary: var(--flexoki-black);
+  --bg-secondary: var(--flexoki-950);
+  --bg-elevated: var(--flexoki-900);
+  --bg-header: rgba(16, 15, 15, 0.88);
+  --ui-border: var(--flexoki-850);
+  --ui-hover: var(--flexoki-800);
+  --tx-normal: var(--flexoki-200);
+  --tx-muted: var(--flexoki-500);
+  --tx-faint: var(--flexoki-700);
+  --accent: var(--flexoki-orange-400);
+  --accent-hover: var(--flexoki-orange-500);
+  --accent-subtle: var(--flexoki-orange-950);
+  --accent-tx: var(--flexoki-black);
+  --badge-watched: var(--flexoki-green-400);
+}
+*/
+
+/* === OPTION 6: ORANGE + LIGHT === */
+/*
+:root {
+  color-scheme: light;
+  --bg-primary: var(--flexoki-paper);
+  --bg-secondary: var(--flexoki-50);
+  --bg-elevated: var(--flexoki-100);
+  --bg-header: rgba(255, 252, 240, 0.90);
+  --ui-border: var(--flexoki-150);
+  --ui-hover: var(--flexoki-200);
+  --tx-normal: var(--flexoki-black);
+  --tx-muted: var(--flexoki-600);
+  --tx-faint: var(--flexoki-300);
+  --accent: var(--flexoki-orange-600);
+  --accent-hover: var(--flexoki-orange-500);
+  --accent-subtle: var(--flexoki-orange-50);
+  --accent-tx: var(--flexoki-paper);
+  --badge-watched: var(--flexoki-green-600);
+}
+*/
+
+/* === OPTION 7: PURPLE + DARK === */
+/*
+:root {
+  color-scheme: dark;
+  --bg-primary: var(--flexoki-black);
+  --bg-secondary: var(--flexoki-950);
+  --bg-elevated: var(--flexoki-900);
+  --bg-header: rgba(16, 15, 15, 0.88);
+  --ui-border: var(--flexoki-850);
+  --ui-hover: var(--flexoki-800);
+  --tx-normal: var(--flexoki-200);
+  --tx-muted: var(--flexoki-500);
+  --tx-faint: var(--flexoki-700);
+  --accent: var(--flexoki-purple-400);
+  --accent-hover: var(--flexoki-purple-500);
+  --accent-subtle: var(--flexoki-purple-950);
+  --accent-tx: var(--flexoki-paper);
+  --badge-watched: var(--flexoki-green-400);
+}
+*/
+
+/* === OPTION 8: PURPLE + LIGHT === */
+/*
+:root {
+  color-scheme: light;
+  --bg-primary: var(--flexoki-paper);
+  --bg-secondary: var(--flexoki-50);
+  --bg-elevated: var(--flexoki-100);
+  --bg-header: rgba(255, 252, 240, 0.90);
+  --ui-border: var(--flexoki-150);
+  --ui-hover: var(--flexoki-200);
+  --tx-normal: var(--flexoki-black);
+  --tx-muted: var(--flexoki-600);
+  --tx-faint: var(--flexoki-300);
+  --accent: var(--flexoki-purple-600);
+  --accent-hover: var(--flexoki-purple-500);
+  --accent-subtle: var(--flexoki-purple-50);
+  --accent-tx: var(--flexoki-paper);
+  --badge-watched: var(--flexoki-green-600);
+}
+*/
+
+
+/* ==========================================================================
+   3. EMBY WEBAPP GLOBAL STYLES
+   ========================================================================== */
+
+/* Base Canvas & Typography */
+html, body, .backgroundContainer, .mainAnimatedPages, .page {
+  background-color: var(--bg-primary) !important;
+  color: var(--tx-normal) !important;
+  font-family: var(--font-content) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+.backgroundContainer.withBackdrop {
+  background-color: var(--bg-primary) !important;
+  opacity: 0.92 !important;
+}
+
+::selection {
+  background: var(--accent-subtle) !important;
+  color: var(--accent) !important;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ui-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Headings & Text Hierarchy */
+h1, h2, h3, .sectionTitle, .itemName, .pageTitle {
+  color: var(--tx-normal) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em;
+}
+
+.secondary, .cardText-secondary, .mediaInfoItem, .fieldDescription, .listItemBodyText-secondary {
+  color: var(--tx-muted) !important;
+}
+
+a, .button-link {
+  color: var(--accent) !important;
+  text-decoration: none;
+  transition: color 120ms ease;
+}
+a:hover, .button-link:hover {
+  color: var(--accent-hover) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. HEADER, NAVIGATION & DRAWER
+   -------------------------------------------------------------------------- */
+.skinHeader {
+  background-color: var(--bg-header) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--ui-border) !important;
+  color: var(--tx-normal) !important;
+}
+
+.headerTabs .emby-tab-button {
+  color: var(--tx-muted) !important;
+  font-weight: 500;
+}
+.headerTabs .emby-tab-button:hover {
+  color: var(--tx-normal) !important;
+}
+.headerTabs .emby-tab-button-active {
+  color: var(--accent) !important;
+}
+.headerTabs .emby-tabs-slider {
+  background-color: var(--accent) !important;
+}
+
+/* Left Navigation Drawer (Admin & Libraries) */
+.mainDrawer, .drawerContent {
+  background-color: var(--bg-secondary) !important;
+  border-right: 1px solid var(--ui-border) !important;
+  color: var(--tx-normal) !important;
+}
+
+.navMenuOption {
+  color: var(--tx-normal) !important;
+  border-radius: 6px !important;
+  margin: 2px 8px !important;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.navMenuOption:hover {
+  background-color: var(--bg-elevated) !important;
+  color: var(--accent) !important;
+}
+.navMenuOption-selected {
+  background-color: var(--accent-subtle) !important;
+  color: var(--accent) !important;
+  font-weight: 600 !important;
+}
+.navMenuOptionIcon {
+  color: inherit !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. CARDS, POSTERS & BADGES
+   -------------------------------------------------------------------------- */
+.cardBox {
+  background-color: transparent !important;
+}
+
+.cardScalable {
+  border-radius: 6px !important;
+  overflow: hidden;
+  border: 1px solid var(--ui-border) !important;
+  background-color: var(--bg-secondary) !important;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.card:hover .cardScalable,
+.card:focus .cardScalable {
+  border-color: var(--accent) !important;
+}
+
+.cardOverlayContainer {
+  background: rgba(16, 15, 15, 0.45) !important;
+}
+
+.cardOverlayFab-primary {
+  background-color: var(--accent) !important;
+  color: var(--accent-tx) !important;
+}
+
+/* Watched Checkmarks & Unplayed Counters */
+.playedIndicator {
+  background-color: var(--badge-watched) !important;
+  color: var(--flexoki-paper) !important;
+}
+
+.countIndicator {
+  background-color: var(--accent) !important;
+  color: var(--accent-tx) !important;
+  font-weight: 600 !important;
+}
+
+/* Progress Bars on Cards & OSD */
+.itemProgressBar,
+progress.itemProgressBar {
+  background-color: var(--bg-elevated) !important;
+}
+.itemProgressBarForeground,
+progress.itemProgressBar::-webkit-progress-value {
+  background-color: var(--accent) !important;
+}
+progress.itemProgressBar::-moz-progress-bar {
+  background-color: var(--accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. ITEM DETAIL PAGES & METADATA
+   -------------------------------------------------------------------------- */
+.detailPagePrimaryContainer {
+  background: linear-gradient(to bottom, transparent, var(--bg-primary) 95%) !important;
+}
+
+.detailRibbon {
+  background-color: transparent !important;
+}
+
+.mediaInfoOfficialRating {
+  border: 1px solid var(--ui-border) !important;
+  color: var(--tx-muted) !important;
+  background-color: var(--bg-secondary) !important;
+  border-radius: 4px !important;
+}
+
+.starIcon {
+  color: var(--flexoki-yellow-400) !important;
+}
+
+/* List Items (Episodes, Songs, Settings Lists) */
+.listItem {
+  border-radius: 6px !important;
+  border-bottom: 1px solid var(--ui-border) !important;
+  transition: background-color 120ms ease;
+}
+.listItem:hover {
+  background-color: var(--bg-secondary) !important;
+}
+.listItem-border {
+  border-color: var(--ui-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. BUTTONS, FORMS, INPUTS & DIALOGS
+   -------------------------------------------------------------------------- */
+/* Primary Raised Buttons */
+.raised, .button-submit, .fab {
+  background-color: var(--accent) !important;
+  color: var(--accent-tx) !important;
+  border: 1px solid var(--accent) !important;
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.raised:hover, .button-submit:hover, .fab:hover {
+  background-color: var(--accent-hover) !important;
+  border-color: var(--accent-hover) !important;
+}
+
+/* Secondary / Neutral Buttons */
+.emby-button.block, .paper-icon-button-light {
+  color: var(--tx-normal) !important;
+}
+.paper-icon-button-light:hover {
+  background-color: var(--bg-elevated) !important;
+  color: var(--accent) !important;
+}
+
+/* Form Inputs & Selects */
+.emby-input, .emby-textarea, .emby-select {
+  background-color: var(--bg-secondary) !important;
+  color: var(--tx-normal) !important;
+  border: 1px solid var(--ui-border) !important;
+  border-radius: 4px !important;
+  padding: 0.5em 0.75em !important;
+}
+.emby-input:focus, .emby-textarea:focus, .emby-select:focus {
+  border-color: var(--accent) !important;
+  outline: none !important;
+}
+
+/* Checkboxes & Toggles */
+.emby-checkbox:checked + span + .checkboxOutline {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+.checkboxOutline {
+  border-color: var(--tx-muted) !important;
+  border-radius: 4px !important;
+}
+
+/* Modals, Context Menus & Popovers */
+.dialog, .actionSheet, .formDialog {
+  background-color: var(--bg-secondary) !important;
+  color: var(--tx-normal) !important;
+  border: 1px solid var(--ui-border) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35) !important;
+}
+
+.actionSheetMenuItem:hover {
+  background-color: var(--accent-subtle) !important;
+  color: var(--accent) !important;
+}
+
+/* Dashboard Info Cards & Boxes */
+.paperList, .visualCardBox, .dashboardSection .cardBox {
+  background-color: var(--bg-secondary) !important;
+  border: 1px solid var(--ui-border) !important;
+  border-radius: 6px !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. MEDIA PLAYER / OSD & NOW PLAYING BAR
+   -------------------------------------------------------------------------- */
+.nowPlayingBar {
+  background-color: var(--bg-secondary) !important;
+  border-top: 1px solid var(--ui-border) !important;
+  color: var(--tx-normal) !important;
+}
+
+/* Keep video player OSD readable over dark video frames */
+.videoOsdBottom {
+  background: linear-gradient(to top, rgba(16, 15, 15, 0.92), transparent) !important;
+  color: var(--flexoki-paper) !important;
+}
+
+.mdl-slider::-webkit-slider-thumb {
+  background: var(--accent) !important;
+}
+.mdl-slider::-moz-range-thumb {
+  background: var(--accent) !important;
+}
+.mdl-slider-background-lower {
+  background-color: var(--accent) !important;
+}
