@@ -1,4 +1,4 @@
-[[https://melpa.org/#/flexoki-themes][file:https://melpa.org/packages/flexoki-themes-badge.svg]] [[https://github.com/crmsnbleyd/flexoki-emacs-theme/blob/trunk/LICENSE][file:https://img.shields.io/badge/license-GPL_3-green.svg]]
+[https://melpa.org/#/flexoki-themes][file:https://melpa.org/packages/flexoki-themes-badge.svg] [https://github.com/crmsnbleyd/flexoki-emacs-theme/blob/trunk/LICENSE][file:https://img.shields.io/badge/license-GPL_3-green.svg]
 
 # Emby Flexoki Theme
 
