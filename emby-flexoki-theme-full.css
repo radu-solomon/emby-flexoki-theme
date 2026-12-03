@@ -213,6 +213,10 @@
   /* Selected top-menu / view-menu tab */
   --tab-active-bg: var(--theme-primary-color);
   --tab-active-text: var(--flexoki-paper);
+
+  /* Selected side menu item */
+  --nav-selected-bg: var(--accent-600);
+  --nav-selected-text: var(--flexoki-paper);
 }
 
 /* Emby's own surface variables (desktop/mobile layouts only, not TV) */
@@ -2771,6 +2775,22 @@ img.recordingDialog-img {
 .emby-collapsible-title,
 .sectionTitle {
   color: var(--tx-normal) !important;
+}
+
+/* Selected side menu item: light text and icon on a dark accent fill, in
+   every mode and accent. The fill uses the 600 shade even in dark mode,
+   because paper text on the 400 shades is too faint (cyan-400 is 2.8:1;
+   every 600 shade is 4.4:1 or better). The icon selector matches the
+   (0,3,1) icon color rule in section 4 and wins by coming later. */
+.mainDrawer .navMenuOption-selected {
+  background-color: var(--nav-selected-bg) !important;
+}
+
+.mainDrawer .navMenuOption-selected,
+.mainDrawer .navMenuOption-selected .navDrawerListItemBody,
+.mainDrawer .navMenuOption-selected i,
+.mainDrawer .navMenuOption-selected i.navDrawerListItemIcon {
+  color: var(--nav-selected-text) !important;
 }
 
 /* Selected tab, everywhere: accent fill + light text */
