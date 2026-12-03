@@ -4,6 +4,8 @@
 :root
 :root
 :root
+:root:root:root, :root .dialog, :root .sidedrawer-undocked
+:root .button-submit
 :not(.layout-tv):root
 html
 body, .page, .mainAnimatedPages
@@ -44,6 +46,9 @@ textarea.txtCustomCss
 .emby-select-backdropfilter.detailTrackSelect, .fab-backdropfilter, .raised-backdropfilter
 .emby-select-inline[disabled]
 .emby-input:focus, .emby-textarea:focus, .emby-select:focus
+.emby-input-hide-spin-button
+.emby-input-hide-spin-button::-webkit-outer-spin-button, .emby-input-hide-spin-button::-webkit-inner-spin-button
+.profilePinDialogContentInner
 button.headerBackButton.hide, .headerBackButton-showfullscreen
 .navDrawerListItemImageContainer
 .mainDrawer a.btnNavDrawerLogo
@@ -52,6 +57,8 @@ input.searchfields-txtSearch
 .searchSuggestionsList div
 .searchSuggestionsList a
 .cardContent-shadow
+.emby-toggle:not(:checked) ~ .toggleSwitch
+.emby-checkbox:not(:checked) + .checkboxLabel::before
 .emby-toggle:checked + .toggleLabel::before
 .emby-toggle:checked + .toggleLabel::after
 .paper-icon-button-light:active
@@ -500,6 +507,15 @@ img.recordingDialog-img
 .card:not(.bannerCard) .cardImage, .card:not(.bannerCard) .cardImageContainer img
 .cardText, .cardText a, .cardText button, .cardText-first, .cardText-secondary
 .mainDrawer, .mainDrawer .navDrawerListItemBody, .mainDrawer .navMenuOption, .mainDrawer .navMenuOption i, .emby-collapsible-title, .sectionTitle
+.mainDrawer .navMenuOption-selected .listItem-content-bg
+.mainDrawer .navMenuOption-selected .navDrawerListItemImageContainer
+.mainDrawer .navMenuOption-selected, .mainDrawer .navMenuOption-selected .navDrawerListItemBody, .mainDrawer .navMenuOption-selected i, .mainDrawer .navMenuOption-selected i.navDrawerListItemIcon
+.mainDrawer .navMenuOption-selected .navDrawerListItemBody *, .mainDrawer .navMenuOption-selected .listItemBodyText, .mainDrawer .navMenuOption-selected .listItemBodyText-secondary
+.actionSheet .listItem-hoverable:hover .listItem-content-bg::before, .actionSheet .listItem:focus-visible .listItem-content-bg::before
+.actionSheet .listItem-hoverable:hover .listItemBodyText, .actionSheet .listItem-hoverable:hover .listItemIcon, .actionSheet .listItem-hoverable:hover .md-icon, .actionSheet .listItem:focus-visible .listItemBodyText, .actionSheet .listItem:focus-visible .listItemIcon
+.actionSheet .actionSheetItemImageContainer
+.toast-group .toast.dialog
+.toast-group .toast.dialog *
 .emby-tab-button-active, .emby-tab-button[aria-selected="true"]
 .skinHeader .headerMiddle .emby-tab-button.emby-tab-button-active, .skinHeader .headerMiddle .emby-tab-button[aria-selected="true"], .headerMiddle.sectionTabs.headerMiddle-withSectionTabs .emby-tab-button.emby-tab-button-active, .headerMiddle.sectionTabs.headerMiddle-withSectionTabs .emby-tab-button[aria-selected="true"], .tabs-viewmenubar .emby-tab-button.emby-tab-button-active, .tabs-viewmenubar .emby-tab-button[aria-selected="true"]
 .skinHeader .headerMiddle .emby-tab-button.emby-tab-button-active::before, .skinHeader .headerMiddle .emby-tab-button[aria-selected="true"]::before, .skinHeader .headerMiddle .emby-tab-button.emby-tab-button-active::after, .skinHeader .headerMiddle .emby-tab-button[aria-selected="true"]::after, .tabs-viewmenubar .emby-tab-button.emby-tab-button-active::before, .tabs-viewmenubar .emby-tab-button[aria-selected="true"]::before
