@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.4)
+   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.5)
    Steph Ango's Flexoki palette (https://stephango.com/flexoki) with a custom
    Emby layout: drawer, header tabs, detail pages, OSD/player and dialogs.
 
@@ -90,6 +90,12 @@
   --flexoki-green-400: #879A39;
   --flexoki-green-600: #66800B;
 
+  /* Blue & Magenta */
+  --flexoki-blue-400: #4385BE;
+  --flexoki-blue-600: #205EA6;
+  --flexoki-magenta-400: #CE5D97;
+  --flexoki-magenta-600: #A02F6F;
+
   font-family: var(--font-content);
   font-optical-sizing: auto;
 }
@@ -136,6 +142,19 @@
   --input-bg: var(--flexoki-paper);
   --input-border: var(--flexoki-300);
   --input-border-strong: var(--flexoki-500);
+  --star-color: var(--flexoki-yellow-600);
+  --row-alt-bg: var(--flexoki-100);
+  --row-hover-bg: var(--flexoki-150);
+  --scrollbar-thumb: var(--flexoki-300);
+  --guide-tint: 0.14;
+  --guide-chip-text: var(--flexoki-paper);
+  --guide-premiere-rgb: 160, 47, 111;
+  --guide-new-rgb: 32, 94, 166;
+  --guide-live-rgb: 175, 48, 41;
+  --guide-movie-rgb: 94, 64, 157;
+  --guide-sports-rgb: 102, 128, 11;
+  --guide-news-rgb: 173, 131, 1;
+  --guide-kids-rgb: 188, 82, 21;
 }
 
 /* === DARK === */
@@ -174,6 +193,19 @@
   --input-bg: var(--flexoki-900);
   --input-border: var(--flexoki-600);
   --input-border-strong: var(--flexoki-500);
+  --star-color: var(--flexoki-yellow-400);
+  --row-alt-bg: var(--flexoki-900);
+  --row-hover-bg: var(--flexoki-850);
+  --scrollbar-thumb: var(--flexoki-700);
+  --guide-tint: 0.22;
+  --guide-chip-text: var(--flexoki-black);
+  --guide-premiere-rgb: 206, 93, 151;
+  --guide-new-rgb: 67, 133, 190;
+  --guide-live-rgb: 209, 77, 65;
+  --guide-movie-rgb: 139, 126, 200;
+  --guide-sports-rgb: 135, 154, 57;
+  --guide-news-rgb: 208, 162, 21;
+  --guide-kids-rgb: 218, 112, 44;
 }
 */
 
@@ -253,6 +285,14 @@
 
   /* Corner radius shared by cards, menu selections and tabs (Emby's card radius) */
   --ui-radius: 0.6em;
+
+  /* Destructive buttons (Cancel, Delete) on hover: Flexoki red in every
+     accent, so "danger" never looks like a normal action */
+  --danger-bg: var(--flexoki-red-600);
+  --danger-text: var(--flexoki-paper);
+
+  /* Repeats/reruns in the TV guide stay neutral */
+  --guide-repeat-rgb: 135, 133, 128;
 }
 
 /* ---- 2d. EMBY THEME BRIDGE ------------------------------------------------
@@ -290,6 +330,15 @@
   --input-background-hue: var(--emby-raised-hsl-h);
   --input-background-saturation: var(--emby-raised-hsl-s);
   --input-background-lightness: var(--emby-raised-hsl-l);
+}
+
+/* Item pages and the side menu are "dark content containers" in Emby, which
+   point accent text at Emby's own dark-background accent (green by default).
+   Keep them on the theme accent, e.g. the PG-13 badge and links. */
+:root .darkContentContainer,
+:root .darkContentContainer-item {
+  --theme-accent-text-color: var(--theme-primary-color);
+  --theme-accent-text-color-alt: var(--theme-primary-color);
 }
 
 /* Primary buttons (Save, Sign In...) use the accent; Emby resets these
@@ -464,7 +513,7 @@ textarea.txtCustomCss {
   color: var(--tx-muted);
 }
 
-/* Pill-shaped top menu tabs (active colors: see section 10) */
+/* Pill-shaped top menu tabs (active colors: see section 11) */
 .headerMiddle .emby-tab-button,
 .headerMiddle.sectionTabs .emby-tab-button {
   color: var(--tx-normal);
@@ -2861,7 +2910,238 @@ img.recordingDialog-img {
 }
 
 /* --------------------------------------------------------------------------
-   10. ACTIVE TABS & TEXT CONTRAST (keep this section last)
+   10. BADGES, LISTS, TABLES, FORMS & TV GUIDE
+   -------------------------------------------------------------------------- */
+
+/* ---- Media info badges (detail pages) --------------------------------------
+   Rating, year, runtime, PG-13 and "Ends at" become small matching chips.
+   The parental rating gets an accent outline; the star is Flexoki yellow. */
+.detailPagePrimaryContainer .mediaInfoItems > .mediaInfoItem,
+.detail-mediaInfoPrimary > .mediaInfoItem,
+.detail-mediaInfoSecondary > .mediaInfoItem {
+  background: var(--surface-chip) !important;
+  border: 1px solid var(--ui-border) !important;
+  border-radius: 0.4em !important;
+  padding: 0.15em 0.6em !important;
+  margin: 0 0.4em 0.4em 0 !important;
+  color: var(--tx-normal) !important;
+  font-weight: 500;
+  line-height: 1.5;
+  display: inline-flex !important;
+  align-items: center;
+}
+
+.detailPagePrimaryContainer .mediaInfoItems > .mediaInfoItem.mediaInfoItem-border,
+.detail-mediaInfoPrimary > .mediaInfoItem.mediaInfoItem-border {
+  background: transparent !important;
+  border: 1px solid var(--theme-accent-text-color) !important;
+  color: var(--theme-accent-text-color) !important;
+  font-weight: 700;
+}
+
+.detail-mediaInfoPrimary > .mediaInfoItem.mediaInfoItem-border span {
+  color: inherit !important;
+}
+
+.starRatingContainer .starIcon,
+.mediaInfoItem .starIcon {
+  color: var(--star-color) !important;
+  margin-inline-end: 0.2em;
+}
+
+/* ---- Episode / track list play buttons ----------------------------------
+   No dark wash over the thumbnail on hover, just a compact accent circle
+   with a light ring. Uses the 600 shade so the icon stays readable. */
+.listItemOverlayButton-imagehover {
+  background: transparent !important;
+}
+
+.listItemOverlayButtonIcon,
+.listItemImageButton-icon {
+  background: var(--nav-selected-bg) !important;
+  color: var(--nav-selected-text) !important;
+  border: 0.1em solid var(--flexoki-paper) !important;
+  box-shadow: 0 0.15em 0.6em rgba(var(--flexoki-black-rgb), 0.35);
+}
+
+/* ---- Zebra-striped list views and tables ---------------------------------
+   Library/dashboard lists and data grids alternate rows; hover uses a
+   slightly stronger fill. Season pages and music already stripe in section 9. */
+.vertical-list:not(.trackList) > .listItem:nth-child(even):not(.navMenuOption),
+.dataGridItem:nth-child(even) {
+  background-color: var(--row-alt-bg) !important;
+}
+
+.vertical-list:not(.trackList) > .listItem:nth-child(odd):not(.navMenuOption),
+.dataGridItem:nth-child(odd) {
+  background-color: transparent !important;
+}
+
+.vertical-list:not(.trackList) > .listItem.listItem-hoverable:hover:not(.navMenuOption),
+.dataGridItem:hover {
+  background-color: var(--row-hover-bg) !important;
+}
+
+.dataGridItem > .dataGridItem-content {
+  background-color: transparent !important;
+}
+
+.vertical-list:not(.trackList) > .listItem:not(.navMenuOption),
+.dataGridItem {
+  border-radius: var(--ui-radius);
+}
+
+/* ---- Table headers (logs, dashboard lists, table view) ------------------- */
+.dataGridHeader .dataGridHeader-content-inner {
+  background: var(--bg-elevated) !important;
+  border-bottom: 2px solid var(--theme-primary-color) !important;
+  border-radius: var(--ui-radius) var(--ui-radius) 0 0;
+}
+
+.dataGridHeader .dataGridHeaderText,
+.dataGridHeader .dataGridHeaderText .button-link {
+  color: var(--theme-accent-text-color) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.85em;
+  font-weight: 700;
+}
+
+.dataGridHeader .dataGridItemCell-button {
+  color: var(--theme-accent-text-color) !important;
+}
+
+/* ---- Group titles in settings (Maintenance Mode, Advanced, ...) ---------- */
+legend:not(.hide) {
+  color: var(--theme-accent-text-color) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 1.05em;
+  font-weight: 700;
+  width: 100%;
+  padding-bottom: 0.35em;
+  margin-bottom: 0.6em;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+/* ---- Metadata editor lock buttons --------------------------------------- */
+.chkLockedField:checked + span.checkboxLabel-lockedfield {
+  background: var(--nav-selected-bg) !important;
+}
+
+.chkLockedField:checked ~ .lockedfield-lockicon {
+  color: var(--nav-selected-text) !important;
+}
+
+.chkLockedField:not(:checked) ~ .lockedfield-lockicon-unlock {
+  color: var(--tx-muted) !important;
+  transition: color 0.15s ease;
+}
+
+.checkboxContainer-lockedfield:hover .chkLockedField:not(:checked) ~ .lockedfield-lockicon-unlock {
+  color: var(--theme-accent-text-color) !important;
+}
+
+/* ---- Cancel / Delete buttons: red on hover ------------------------------- */
+.emby-button.button-cancel:hover,
+.emby-button.cancel:hover,
+.emby-button.btnCancel:hover,
+.btnDeleteItem:hover,
+.btnDeleteImage:hover {
+  background: var(--danger-bg) !important;
+  border-color: var(--danger-bg) !important;
+  color: var(--danger-text) !important;
+}
+
+.btnDeleteItem:hover .md-icon,
+.btnDeleteItem:hover .detailButton-icon,
+.btnDeleteItem:hover .detailButton-content {
+  color: var(--danger-text) !important;
+}
+
+/* ---- Page scrollbars ------------------------------------------------------
+   Thin, neutral thumb that turns accent on hover (Chrome, Edge, Safari).
+   Firefox only supports the colors, so it gets them through @supports.
+   The side menu keeps its own hidden thumb (section 4). */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-primary-color);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+/* ---- Live TV guide: program types ----------------------------------------
+   Each type gets a soft Flexoki tint plus a solid stripe on its left edge,
+   and its "Premiere"/"New"/"Live"/"Repeat" label becomes a matching chip.
+   Category colors (movie, sports, news, kids) need "Color-coded backgrounds"
+   turned on in Emby's guide settings; premiere/new/live/repeat need their
+   indicators turned on. Text stays the normal text color for contrast. */
+.programCellInner.programCellInner-movie,
+.programCellInner.programCellInner-sports,
+.programCellInner.programCellInner-news,
+.programCellInner.programCellInner-kids,
+.programCell:has(.premiereTvProgram) > .programCellInner,
+.programCell:has(.newTvProgram) > .programCellInner,
+.programCell:has(.liveTvProgram) > .programCellInner,
+.programCell:has(.repeatTvProgram) > .programCellInner {
+  color: var(--tx-normal) !important;
+  background: rgba(var(--guide-rgb), var(--guide-tint)) !important;
+  box-shadow: inset 0.3em 0 0 rgb(var(--guide-rgb));
+}
+
+.programCellInner-movie  { --guide-rgb: var(--guide-movie-rgb); }
+.programCellInner-sports { --guide-rgb: var(--guide-sports-rgb); }
+.programCellInner-news   { --guide-rgb: var(--guide-news-rgb); }
+.programCellInner-kids   { --guide-rgb: var(--guide-kids-rgb); }
+.programCell:has(.repeatTvProgram)   > .programCellInner { --guide-rgb: var(--guide-repeat-rgb); }
+.programCell:has(.newTvProgram)      > .programCellInner { --guide-rgb: var(--guide-new-rgb); }
+.programCell:has(.liveTvProgram)     > .programCellInner { --guide-rgb: var(--guide-live-rgb); }
+.programCell:has(.premiereTvProgram) > .programCellInner { --guide-rgb: var(--guide-premiere-rgb); }
+
+.programCellInner .guideProgramIndicator {
+  background: rgb(var(--guide-rgb, var(--guide-repeat-rgb))) !important;
+  color: var(--guide-chip-text) !important;
+  border: 0 !important;
+  border-radius: 0.35em !important;
+  font-weight: 700;
+}
+
+.programCellInner .guideProgramIndicator * {
+  color: inherit !important;
+}
+
+.guideProgramIndicator.premiereTvProgram { --guide-rgb: var(--guide-premiere-rgb); }
+.guideProgramIndicator.newTvProgram      { --guide-rgb: var(--guide-new-rgb); }
+.guideProgramIndicator.liveTvProgram     { --guide-rgb: var(--guide-live-rgb); }
+.guideProgramIndicator.repeatTvProgram   { --guide-rgb: var(--guide-repeat-rgb); }
+
+/* --------------------------------------------------------------------------
+   11. ACTIVE TABS & TEXT CONTRAST (keep this section last)
    These override colors set earlier in the file and in Emby's own CSS, so
    they rely on coming last. They follow --tx-normal / --tx-muted, which makes
    text readable in both light and dark modes.
