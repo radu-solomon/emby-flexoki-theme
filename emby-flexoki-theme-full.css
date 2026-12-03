@@ -2793,6 +2793,15 @@ img.recordingDialog-img {
   color: var(--nav-selected-text) !important;
 }
 
+/* The expanded label is a .listItemBodyText inside the item, which the
+   muted-list rule below (.mainDrawer .listItemBodyText) would turn grey.
+   These selectors outrank it. */
+.mainDrawer .navMenuOption-selected .navDrawerListItemBody *,
+.mainDrawer .navMenuOption-selected .listItemBodyText,
+.mainDrawer .navMenuOption-selected .listItemBodyText-secondary {
+  color: var(--nav-selected-text) !important;
+}
+
 /* Selected tab, everywhere: accent fill + light text */
 .emby-tab-button-active,
 .emby-tab-button[aria-selected="true"] {
