@@ -1,17 +1,29 @@
 /* ==========================================================================
-   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.2)
-   Combines Steph Ango's Flexoki color palette colors (red, orange, purple, cyan x light/dark)
-   with custom Emby layout, drawer, detail view, and OSD/player rules.
+   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.3)
+   Steph Ango's Flexoki palette (https://stephango.com/flexoki) with a custom
+   Emby layout: drawer, header tabs, detail pages, OSD/player and dialogs.
+
+   HOW TO USE
+   Paste this whole file into Emby's Custom CSS field (see README.md).
+   Pick a look in section 2 by leaving exactly ONE mode block (2a) and ONE
+   accent block (2b) uncommented. Default: light mode + red accent.
+
+   A NOTE ON !important
+   Emby's web client ships its own stylesheet and sets many colors through
+   inline styles and high-specificity selectors, so most overrides here need
+   !important to win. Rules without it only adjust things Emby leaves alone.
    ========================================================================== */
 
+/* Must stay the very first rule: @import is ignored after any other rule. */
 @import url('https://fonts.googleapis.com/css2?family=Geom:ital,wght@0,300..900;1,300..900&display=swap');
 
+/* Filled Material Symbols icons */
 .md-icon {
   font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
 }
 
 /* --------------------------------------------------------------------------
-   1. FLEXOKI BASE PALETTE (Do not edit)
+   1. FLEXOKI BASE PALETTE (do not edit)
    -------------------------------------------------------------------------- */
 :root {
   --font-content: "Geom", -apple-system, BlinkMacSystemFont, "Inter", "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
@@ -83,41 +95,37 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. THEME VARIATIONS (Uncomment ONLY ONE block below)
+   2. THEME SELECTION
+   Leave exactly ONE block uncommented in 2a and ONE in 2b.
    -------------------------------------------------------------------------- */
 
-/* === OPTION 1: RED + LIGHT === */
+/* ---- 2a. MODE -------------------------------------------------------------- */
 
+/* === LIGHT (active) === */
 :root {
   color-scheme: light;
   --bg-primary: var(--flexoki-paper);
   --bg-secondary: var(--flexoki-50);
   --bg-elevated: var(--flexoki-100);
   --surface-translucent: rgba(242, 240, 229, 0.72);
-  --surface-hover: rgba(218, 216, 206, 0.65);
   --surface-chip: rgba(16, 15, 15, 0.08);
   --surface-scrim: rgba(255, 252, 240, 0.85);
-  --backdrop-glow-1: rgba(175, 48, 41, 0.16);
-  --backdrop-glow-2: rgba(188, 82, 21, 0.12);
+  --backdrop-glow-1: rgba(var(--accent-600-rgb), 0.16);
+  --backdrop-glow-2: rgba(var(--accent-companion-rgb), 0.12);
   --ui-border: var(--flexoki-150);
   --tx-normal: var(--flexoki-black);
   --tx-muted: var(--flexoki-600);
   --tx-inverse: var(--flexoki-paper);
-  --tab-active-bg: var(--flexoki-black);
-  --tab-active-text: var(--flexoki-paper);
-  --theme-primary-color: var(--flexoki-red-600);
-  --theme-primary-color-hue: var(--flexoki-red-600);
-  --theme-accent-text-color: var(--flexoki-red-600);
-  --theme-primary-color-lightened: var(--flexoki-red-500);
-  --theme-accent-text-color-darkbg: var(--flexoki-red-400);
-  --theme-accent-text-color-lightbg: var(--flexoki-red-600);
-  --theme-icon-focus-background: rgba(175, 48, 41, 0.18);
-  --retro-glow: rgba(175, 48, 41, 0.35);
-  --select-highlight: var(--flexoki-red-600);
-  --select-highlight-subtle: rgba(175, 48, 41, 0.35);
+
+  --theme-primary-color: var(--accent-600);
+  --theme-accent-text-color: var(--accent-600);
+  --theme-icon-focus-background: rgba(var(--accent-600-rgb), 0.18);
+  --retro-glow: rgba(var(--accent-600-rgb), 0.35);
+  --select-highlight: var(--accent-600);
+  --select-highlight-subtle: rgba(var(--accent-600-rgb), 0.35);
 }
 
-/* === OPTION 2: RED + DARK (DEFAULT ACTIVE) === */
+/* === DARK === */
 /*
 :root {
   color-scheme: dark;
@@ -125,222 +133,89 @@
   --bg-secondary: var(--flexoki-950);
   --bg-elevated: var(--flexoki-900);
   --surface-translucent: rgba(28, 27, 26, 0.72);
-  --surface-hover: rgba(64, 62, 60, 0.55);
   --surface-chip: rgba(255, 252, 240, 0.10);
   --surface-scrim: rgba(16, 15, 15, 0.85);
-  --backdrop-glow-1: rgba(209, 77, 65, 0.22);
+  --backdrop-glow-1: rgba(var(--accent-400-rgb), 0.22);
   --backdrop-glow-2: rgba(111, 110, 105, 0.18);
   --ui-border: var(--flexoki-850);
   --tx-normal: var(--flexoki-200);
   --tx-muted: var(--flexoki-500);
   --tx-inverse: var(--flexoki-black);
-  --tab-active-bg: var(--flexoki-paper);
-  --tab-active-text: var(--flexoki-black);
-  --theme-primary-color: var(--flexoki-red-400);
-  --theme-primary-color-hue: var(--flexoki-red-400);
-  --theme-accent-text-color: var(--flexoki-red-400);
-  --theme-primary-color-lightened: var(--flexoki-red-500);
-  --theme-accent-text-color-darkbg: var(--flexoki-red-400);
-  --theme-accent-text-color-lightbg: var(--flexoki-red-600);
-  --theme-icon-focus-background: rgba(209, 77, 65, 0.20);
-  --retro-glow: rgba(209, 77, 65, 0.45);
-  --select-highlight: var(--flexoki-red-400);
-  --select-highlight-subtle: rgba(209, 77, 65, 0.45);
+
+  --theme-primary-color: var(--accent-400);
+  --theme-accent-text-color: var(--accent-400);
+  --theme-icon-focus-background: rgba(var(--accent-400-rgb), 0.20);
+  --retro-glow: rgba(var(--accent-400-rgb), 0.45);
+  --select-highlight: var(--accent-400);
+  --select-highlight-subtle: rgba(var(--accent-400-rgb), 0.45);
 }
 */
 
-/* === OPTION 3: ORANGE + LIGHT === */
+/* ---- 2b. ACCENT ------------------------------------------------------------
+   --accent-companion-rgb tints the second background glow in light mode:
+   red uses orange-600, orange uses yellow-600, purple uses cyan-600 and
+   cyan uses purple-600. */
+
+/* === RED (active) === */
+:root {
+  --accent-400: var(--flexoki-red-400);
+  --accent-500: var(--flexoki-red-500);
+  --accent-600: var(--flexoki-red-600);
+  --accent-400-rgb: 209, 77, 65;
+  --accent-600-rgb: 175, 48, 41;
+  --accent-companion-rgb: 188, 82, 21;
+}
+
+/* === ORANGE === */
 /*
 :root {
-  color-scheme: light;
-  --bg-primary: var(--flexoki-paper);
-  --bg-secondary: var(--flexoki-50);
-  --bg-elevated: var(--flexoki-100);
-  --surface-translucent: rgba(242, 240, 229, 0.72);
-  --surface-hover: rgba(218, 216, 206, 0.65);
-  --surface-chip: rgba(16, 15, 15, 0.08);
-  --surface-scrim: rgba(255, 252, 240, 0.85);
-  --backdrop-glow-1: rgba(188, 82, 21, 0.16);
-  --backdrop-glow-2: rgba(173, 131, 1, 0.12);
-  --ui-border: var(--flexoki-150);
-  --tx-normal: var(--flexoki-black);
-  --tx-muted: var(--flexoki-600);
-  --tx-inverse: var(--flexoki-paper);
-  --tab-active-bg: var(--flexoki-black);
+  --accent-400: var(--flexoki-orange-400);
+  --accent-500: var(--flexoki-orange-500);
+  --accent-600: var(--flexoki-orange-600);
+  --accent-400-rgb: 218, 112, 44;
+  --accent-600-rgb: 188, 82, 21;
+  --accent-companion-rgb: 173, 131, 1;
+}
+*/
+
+/* === PURPLE === */
+/*
+:root {
+  --accent-400: var(--flexoki-purple-400);
+  --accent-500: var(--flexoki-purple-500);
+  --accent-600: var(--flexoki-purple-600);
+  --accent-400-rgb: 139, 126, 200;
+  --accent-600-rgb: 94, 64, 157;
+  --accent-companion-rgb: 36, 131, 123;
+}
+*/
+
+/* === CYAN === */
+/*
+:root {
+  --accent-400: var(--flexoki-cyan-400);
+  --accent-500: var(--flexoki-cyan-500);
+  --accent-600: var(--flexoki-cyan-600);
+  --accent-400-rgb: 58, 169, 159;
+  --accent-600-rgb: 36, 131, 123;
+  --accent-companion-rgb: 94, 64, 157;
+}
+*/
+
+/* ---- 2c. DERIVED TOKENS (same for every mode/accent) ---------------------- */
+:root {
+  /* Emby reads these variables directly. */
+  --theme-primary-color-hue: var(--theme-primary-color);
+  --theme-primary-color-lightened: var(--accent-500);
+  --theme-accent-text-color-darkbg: var(--accent-400);
+  --theme-accent-text-color-lightbg: var(--accent-600);
+
+  /* Selected top-menu / view-menu tab */
+  --tab-active-bg: var(--theme-primary-color);
   --tab-active-text: var(--flexoki-paper);
-  --theme-primary-color: var(--flexoki-orange-600);
-  --theme-primary-color-hue: var(--flexoki-orange-600);
-  --theme-accent-text-color: var(--flexoki-orange-600);
-  --theme-primary-color-lightened: var(--flexoki-orange-500);
-  --theme-accent-text-color-darkbg: var(--flexoki-orange-400);
-  --theme-accent-text-color-lightbg: var(--flexoki-orange-600);
-  --theme-icon-focus-background: rgba(188, 82, 21, 0.18);
-  --retro-glow: rgba(188, 82, 21, 0.35);
-  --select-highlight: var(--flexoki-orange-600);
-  --select-highlight-subtle: rgba(188, 82, 21, 0.35);
 }
-*/
 
-/* === OPTION 4: ORANGE + DARK === */
-/*
-:root {
-  color-scheme: dark;
-  --bg-primary: var(--flexoki-black);
-  --bg-secondary: var(--flexoki-950);
-  --bg-elevated: var(--flexoki-900);
-  --surface-translucent: rgba(28, 27, 26, 0.72);
-  --surface-hover: rgba(64, 62, 60, 0.55);
-  --surface-chip: rgba(255, 252, 240, 0.10);
-  --surface-scrim: rgba(16, 15, 15, 0.85);
-  --backdrop-glow-1: rgba(218, 112, 44, 0.22);
-  --backdrop-glow-2: rgba(111, 110, 105, 0.18);
-  --ui-border: var(--flexoki-850);
-  --tx-normal: var(--flexoki-200);
-  --tx-muted: var(--flexoki-500);
-  --tx-inverse: var(--flexoki-black);
-  --tab-active-bg: var(--flexoki-paper);
-  --tab-active-text: var(--flexoki-black);
-  --theme-primary-color: var(--flexoki-orange-400);
-  --theme-primary-color-hue: var(--flexoki-orange-400);
-  --theme-accent-text-color: var(--flexoki-orange-400);
-  --theme-primary-color-lightened: var(--flexoki-orange-500);
-  --theme-accent-text-color-darkbg: var(--flexoki-orange-400);
-  --theme-accent-text-color-lightbg: var(--flexoki-orange-600);
-  --theme-icon-focus-background: rgba(218, 112, 44, 0.20);
-  --retro-glow: rgba(218, 112, 44, 0.45);
-  --select-highlight: var(--flexoki-orange-400);
-  --select-highlight-subtle: rgba(218, 112, 44, 0.45);
-}
-*/
-
-/* === OPTION 5: PURPLE + LIGHT === */
-/*
-:root {
-  color-scheme: light;
-  --bg-primary: var(--flexoki-paper);
-  --bg-secondary: var(--flexoki-50);
-  --bg-elevated: var(--flexoki-100);
-  --surface-translucent: rgba(242, 240, 229, 0.72);
-  --surface-hover: rgba(218, 216, 206, 0.65);
-  --surface-chip: rgba(16, 15, 15, 0.08);
-  --surface-scrim: rgba(255, 252, 240, 0.85);
-  --backdrop-glow-1: rgba(94, 64, 157, 0.16);
-  --backdrop-glow-2: rgba(36, 131, 123, 0.12);
-  --ui-border: var(--flexoki-150);
-  --tx-normal: var(--flexoki-black);
-  --tx-muted: var(--flexoki-600);
-  --tx-inverse: var(--flexoki-paper);
-  --tab-active-bg: var(--flexoki-black);
-  --tab-active-text: var(--flexoki-paper);
-  --theme-primary-color: var(--flexoki-purple-600);
-  --theme-primary-color-hue: var(--flexoki-purple-600);
-  --theme-accent-text-color: var(--flexoki-purple-600);
-  --theme-primary-color-lightened: var(--flexoki-purple-500);
-  --theme-accent-text-color-darkbg: var(--flexoki-purple-400);
-  --theme-accent-text-color-lightbg: var(--flexoki-purple-600);
-  --theme-icon-focus-background: rgba(94, 64, 157, 0.18);
-  --retro-glow: rgba(94, 64, 157, 0.35);
-  --select-highlight: var(--flexoki-purple-600);
-  --select-highlight-subtle: rgba(94, 64, 157, 0.35);
-}
-*/
-
-/* === OPTION 6: PURPLE + DARK === */
-/*
-:root {
-  color-scheme: dark;
-  --bg-primary: var(--flexoki-black);
-  --bg-secondary: var(--flexoki-950);
-  --bg-elevated: var(--flexoki-900);
-  --surface-translucent: rgba(28, 27, 26, 0.72);
-  --surface-hover: rgba(64, 62, 60, 0.55);
-  --surface-chip: rgba(255, 252, 240, 0.10);
-  --surface-scrim: rgba(16, 15, 15, 0.85);
-  --backdrop-glow-1: rgba(139, 126, 200, 0.22);
-  --backdrop-glow-2: rgba(111, 110, 105, 0.18);
-  --ui-border: var(--flexoki-850);
-  --tx-normal: var(--flexoki-200);
-  --tx-muted: var(--flexoki-500);
-  --tx-inverse: var(--flexoki-black);
-  --tab-active-bg: var(--flexoki-paper);
-  --tab-active-text: var(--flexoki-black);
-  --theme-primary-color: var(--flexoki-purple-400);
-  --theme-primary-color-hue: var(--flexoki-purple-400);
-  --theme-accent-text-color: var(--flexoki-purple-400);
-  --theme-primary-color-lightened: var(--flexoki-purple-500);
-  --theme-accent-text-color-darkbg: var(--flexoki-purple-400);
-  --theme-accent-text-color-lightbg: var(--flexoki-purple-600);
-  --theme-icon-focus-background: rgba(139, 126, 200, 0.20);
-  --retro-glow: rgba(139, 126, 200, 0.45);
-  --select-highlight: var(--flexoki-purple-400);
-  --select-highlight-subtle: rgba(139, 126, 200, 0.45);
-}
-*/
-
-/* === OPTION 7: CYAN + LIGHT === */
-/*
-:root {
-  color-scheme: light;
-  --bg-primary: var(--flexoki-paper);
-  --bg-secondary: var(--flexoki-50);
-  --bg-elevated: var(--flexoki-100);
-  --surface-translucent: rgba(242, 240, 229, 0.72);
-  --surface-hover: rgba(218, 216, 206, 0.65);
-  --surface-chip: rgba(16, 15, 15, 0.08);
-  --surface-scrim: rgba(255, 252, 240, 0.85);
-  --backdrop-glow-1: rgba(36, 131, 123, 0.16);
-  --backdrop-glow-2: rgba(94, 64, 157, 0.12);
-  --ui-border: var(--flexoki-150);
-  --tx-normal: var(--flexoki-black);
-  --tx-muted: var(--flexoki-600);
-  --tx-inverse: var(--flexoki-paper);
-  --tab-active-bg: var(--flexoki-black);
-  --tab-active-text: var(--flexoki-paper);
-  --theme-primary-color: var(--flexoki-cyan-600);
-  --theme-primary-color-hue: var(--flexoki-cyan-600);
-  --theme-accent-text-color: var(--flexoki-cyan-600);
-  --theme-primary-color-lightened: var(--flexoki-cyan-500);
-  --theme-accent-text-color-darkbg: var(--flexoki-cyan-400);
-  --theme-accent-text-color-lightbg: var(--flexoki-cyan-600);
-  --theme-icon-focus-background: rgba(36, 131, 123, 0.18);
-  --retro-glow: rgba(36, 131, 123, 0.35);
-  --select-highlight: var(--flexoki-cyan-600);
-  --select-highlight-subtle: rgba(36, 131, 123, 0.35);
-}
-*/
-
-/* === OPTION 8: CYAN + DARK === */
-/*
-:root {
-  color-scheme: dark;
-  --bg-primary: var(--flexoki-black);
-  --bg-secondary: var(--flexoki-950);
-  --bg-elevated: var(--flexoki-900);
-  --surface-translucent: rgba(28, 27, 26, 0.72);
-  --surface-hover: rgba(64, 62, 60, 0.55);
-  --surface-chip: rgba(255, 252, 240, 0.10);
-  --surface-scrim: rgba(16, 15, 15, 0.85);
-  --backdrop-glow-1: rgba(58, 169, 159, 0.22);
-  --backdrop-glow-2: rgba(111, 110, 105, 0.18);
-  --ui-border: var(--flexoki-850);
-  --tx-normal: var(--flexoki-200);
-  --tx-muted: var(--flexoki-500);
-  --tx-inverse: var(--flexoki-black);
-  --tab-active-bg: var(--flexoki-paper);
-  --tab-active-text: var(--flexoki-black);
-  --theme-primary-color: var(--flexoki-cyan-400);
-  --theme-primary-color-hue: var(--flexoki-cyan-400);
-  --theme-accent-text-color: var(--flexoki-cyan-400);
-  --theme-primary-color-lightened: var(--flexoki-cyan-500);
-  --theme-accent-text-color-darkbg: var(--flexoki-cyan-400);
-  --theme-accent-text-color-lightbg: var(--flexoki-cyan-600);
-  --theme-icon-focus-background: rgba(58, 169, 159, 0.20);
-  --retro-glow: rgba(58, 169, 159, 0.45);
-  --select-highlight: var(--flexoki-cyan-400);
-  --select-highlight-subtle: rgba(58, 169, 159, 0.45);
-}
-*/
-
+/* Emby's own surface variables (desktop/mobile layouts only, not TV) */
 :not(.layout-tv):root {
   --theme-background: none;
   --header-blur-background: var(--surface-translucent);
@@ -351,8 +226,6 @@
   --card-background: var(--bg-secondary);
   --footer-background: var(--bg-secondary);
   --footer-blur-background: var(--surface-translucent);
-  --tab-active-bg: var(--flexoki-paper);
-  --tab-active-text: var(--flexoki-black);
 }
 
 /* --------------------------------------------------------------------------
@@ -374,10 +247,6 @@ body, .page, .mainAnimatedPages {
   font-family: var(--font-content) !important;
 }
 
-.backgroundContainer {
-  background-color: unset !important;
-}
-
 .transparentDocument {
   background: var(--bg-primary) !important;
 }
@@ -396,7 +265,6 @@ body, .page, .mainAnimatedPages {
 }
 
 .itemsContainer-finepointerwrap {
-  -webkit-flex-wrap: wrap !important;
   flex-wrap: wrap !important;
 }
 
@@ -404,6 +272,7 @@ body, .page, .mainAnimatedPages {
   min-width: 320px !important;
 }
 
+/* Convenience: a tall editor for this very Custom CSS field in the dashboard */
 textarea.txtCustomCss {
   min-height: 2000px;
 }
@@ -412,10 +281,11 @@ textarea.txtCustomCss {
   margin-bottom: 0.5em;
 }
 
+/* Solid surfaces. The tabbed header only takes background-image from here;
+   its color comes from the translucent rule below (same specificity, later). */
 .backgroundContainer,
 .dialog:not(.chapterThumbImageContainer):not(.sliderBubble),
-.withHeaderTabs .skinHeader-withBackground.skinHeader-withfulldrawer,
-.formDialogFooter:not(.formDialogFooter-clear) {
+.withHeaderTabs .skinHeader-withBackground.skinHeader-withfulldrawer {
   background-color: var(--bg-secondary) !important;
   background-image: none !important;
 }
@@ -438,10 +308,7 @@ textarea.txtCustomCss {
 
 @media (min-width: 120em) {
   .headerRight {
-    -webkit-flex-shrink: inherit !important;
     flex-shrink: inherit !important;
-    -webkit-box-flex: inherit !important;
-    -webkit-flex-grow: inherit !important;
     flex-grow: inherit !important;
   }
 }
@@ -450,8 +317,10 @@ textarea.txtCustomCss {
   padding-left: 0 !important;
 }
 
-.headerLeft .pageTitleWithDefaultLogo {
-  display: none;
+/* Hide the default Emby logo/title in the header */
+.headerLeft .pageTitleWithDefaultLogo,
+.headerTop h3.pageTitle.pageTitleWithLogo.pageTitleWithDefaultLogo {
+  display: none !important;
 }
 
 .skinHeader .headerLeft, .skinHeader .headerRight {
@@ -471,7 +340,6 @@ textarea.txtCustomCss {
 }
 
 .mainDrawer {
-  color: var(--tx-normal);
   scrollbar-gutter: unset;
 }
 
@@ -496,10 +364,6 @@ textarea.txtCustomCss {
   overflow: hidden !important;
 }
 
-.mainDrawer.drawer-docked.drawer-open:not(.mainDrawer-mini) .navDrawerSearchFieldContainer .emby-input {
-  background: transparent !important;
-}
-
 .mainDrawer.drawer-docked.drawer-open:not(.mainDrawer-mini):hover .navDrawerSearchFieldContainer .emby-input {
   background-color: var(--surface-chip) !important;
   transition: opacity 0.2s 0.7s ease, 0.2s;
@@ -515,30 +379,20 @@ textarea.txtCustomCss {
   color: var(--tx-muted);
 }
 
-/* High-contrast active selection in top menu tabs (Flexoki light/dark) */
+/* Pill-shaped top menu tabs (active colors: see section 10) */
 .headerMiddle .emby-tab-button,
 .headerMiddle.sectionTabs .emby-tab-button {
   color: var(--tx-normal);
   border-radius: 999px;
 }
 
-.headerMiddle button.emby-tab-button-active,
-.headerMiddle button.emby-tab-button[aria-selected="true"],
-.headerMiddle.sectionTabs .emby-tab-button-active,
-.headerMiddle.sectionTabs .emby-tab-button[aria-selected="true"] {
-  background-color: var(--tab-active-bg) !important;
-  color: var(--tab-active-text) !important;
-}
-
-.skinHeader.focuscontainer-x.focuscontainer-up.headroom.flex.align-items-center.flex-grow.headerTop.skinHeader-withBackground.skinHeader-withfulldrawer.adjustHeaderForEmbeddedScroll.darkContentContainer {
+/* Header over a backdrop (detail pages): fully transparent, no blur.
+   Kept to six classes so it still outranks the blurred tab header rule. */
+.skinHeader.headerTop.skinHeader-withBackground.skinHeader-withfulldrawer.adjustHeaderForEmbeddedScroll.darkContentContainer {
   background: transparent !important;
   -webkit-backdrop-filter: unset !important;
   backdrop-filter: unset !important;
   border-bottom: 0;
-}
-
-.headerTop h3.pageTitle.pageTitleWithLogo.pageTitleWithDefaultLogo {
-  display: none;
 }
 
 .headerLeft.headerPartFixedWidth {
@@ -574,11 +428,14 @@ span.checkboxLabel-lockedfield.checkboxLabel-lockedfield-standalone.checkboxLabe
   font-weight: 500 !important;
 }
 
-.emby-select:not(.nope):focus {
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select:focus {
   border-color: var(--theme-primary-color) !important;
 }
 
-button.headerBackButton.headerButton.hide-mouse-idle-tv.hide.md-icon.paper-icon-button-light,
+/* Always show the header back button, even when Emby adds its .hide class */
+button.headerBackButton.hide,
 .headerBackButton-showfullscreen {
   display: block !important;
 }
@@ -618,10 +475,6 @@ input.searchfields-txtSearch {
   background-color: transparent !important;
 }
 
-.emby-input:focus, .emby-textarea:focus {
-  border-color: var(--theme-primary-color) !important;
-}
-
 .emby-toggle:checked + .toggleLabel::before {
   background: var(--theme-primary-color) !important;
   opacity: 0.5;
@@ -644,7 +497,7 @@ input.searchfields-txtSearch {
   border: 1px solid var(--ui-border);
 }
 
-/* Fix #1: Hide card overlay controls at rest so no grey ovals or ghost pills appear */
+/* Card overlay controls: hidden at rest (no grey ovals or ghost pills), shown on hover/focus/multi-select */
 .card .cardOverlayContainer,
 .card .cardOverlayButton-hover,
 .card .cardOverlayButtonIcon {
@@ -706,6 +559,7 @@ div.details-additionalContent {
   100% { opacity: 1; }
 }
 
+/* Sharper downscaled posters in Chromium/Safari (non-standard, ignored elsewhere) */
 img, div, button {
   image-rendering: -webkit-optimize-contrast;
 }
@@ -719,6 +573,7 @@ div.emby-scroller .filter-active {
   color: var(--tx-normal);
 }
 
+/* Drop Emby's selected/focused pill behind nav items and icon buttons */
 .listItem.navMenuOption-selected,
 .paper-icon-button-light:focus,
 .navMenuOption-selected .listItem-content::before {
@@ -739,24 +594,21 @@ i.navDrawerListItemIcon.listItemIcon.md-icon {
   transform-origin: 30% 30%;
 }
 
-.navMenuOption-selected i.navDrawerListItemIcon.listItemIcon.md-icon {
-  color: var(--tx-normal) !important;
-}
-
 a:not(.emby-button),
 .cardText.cardTextCentered.cardText-first > button {
   color: var(--tx-normal) !important;
 }
 
-@media (max-width: 1279px) {
-  .backdropContainer-withfulldrawer, .skinBody-withFullDrawer .page {
-    left: 10% !important;
-  }
+/* Page offset next to the docked drawer: 10% only between 50em and 1279px.
+   (The backdrop container always ends up at 0; see section 8.) */
+.backdropContainer-withfulldrawer,
+.skinBody-withFullDrawer .page {
+  left: 0 !important;
 }
 
-@media (max-width: 799px) {
-  .backdropContainer-withfulldrawer, .skinBody-withFullDrawer .page {
-    left: 0% !important;
+@media (min-width: 50em) and (max-width: 1279px) {
+  .skinBody-withFullDrawer .page {
+    left: 10% !important;
   }
 }
 
@@ -774,15 +626,14 @@ a:not(.emby-button),
   min-height: 4px;
 }
 
-.resumeInfoDetail .itemProgressBar {
-  background: var(--surface-chip) !important;
-}
-
 .itemProgressBarForeground {
   background-color: var(--theme-primary-color) !important;
 }
 
-.tabs-viewmenubar-slider {
+/* No sliding underline or blurred strip behind the view-menu tabs */
+.tabs-viewmenubar-slider,
+.tabs-viewmenubar-backgroundcontainer,
+.tabs-viewmenubar-backgroundcontainer-backdropfilter {
   background: transparent !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
@@ -790,12 +641,6 @@ a:not(.emby-button),
 
 .headerMiddle.sectionTabs.headerMiddle-withSectionTabs {
   font-size: 12px;
-}
-
-.headerMiddle.sectionTabs.headerMiddle-withSectionTabs .emby-tab-button-active,
-.headerMiddle.sectionTabs.headerMiddle-withSectionTabs .emby-tab-button[aria-selected="true"] {
-  background: var(--tab-active-bg) !important;
-  color: var(--tab-active-text) !important;
 }
 
 @media (min-width: 80em) {
@@ -819,11 +664,6 @@ button.emby-scrollbuttons-scrollbutton.md-icon.paper-icon-button-light {
   color: var(--tx-normal) !important;
   font-size: 1.2em;
   border: 1px solid var(--ui-border);
-}
-
-@keyframes rotate {
-  0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
-  100% { transform: rotateX(0deg) rotateY(0deg) rotateZ(360deg); }
 }
 
 /* Settings: Dashboard */
@@ -928,7 +768,9 @@ button.emby-scrollbuttons-scrollbutton.md-icon.paper-icon-button-light {
   }
 }
 
-.flex.flex-shrink-zero.justify-content-flex-end.flex-wrap-wrap.videoOsdBottom-buttons-topright.videoOsd-hideWithOpenTab.videoOsd-hideWhenLocked.focuscontainer-x.focusable.videoOsd-customFont-x2.videoOsd-customFont-remotecontrol.videoOsd-customFont-remotecontrol-buttons.videoOsdBottom-buttons-topright-remotecontrol {
+/* Remote-control view: keep the top-right buttons in flow. Three classes so it
+   outranks `.videoOsdBottom .videoOsdBottom-buttons-topright` further down. */
+.videoOsdBottom-buttons-topright.videoOsdBottom-buttons-topright-remotecontrol.videoOsd-hideWithOpenTab {
   position: unset;
 }
 
@@ -1013,12 +855,8 @@ div.videoOsdVolumeControls-top {
   line-height: 1.2;
 }
 
-@supports (color: var(--fake-var)) {
-  @supports (height: calc(3.125em + 2 * max(3em, 4em))) {
-    .videoSubtitles-autoposition {
-      bottom: 1%;
-    }
-  }
+.videoSubtitles-autoposition {
+  bottom: 1%;
 }
 
 .skinHeader.semiTransparent::before {
@@ -1053,7 +891,8 @@ div.videoOsdVolumeControls-top {
   .videoOsd-customFont {
     font-size: 1.8em !important;
   }
-  .scrollSlider.itemsContainer.videoosd-padded-left.videoosd-padded-right.scrollX.hiddenScrollX.scrollSliderX.emby-scrollbuttons-scrollSlider.virtualItemsContainer {
+  /* Card rows inside the OSD tabs */
+  .itemsContainer.scrollSliderX.videoosd-padded-left.videoosd-padded-right {
     margin-top: 1%;
   }
 }
@@ -1067,11 +906,6 @@ div.videoOsdVolumeControls-top {
   display: none !important;
 }
 
-.videoosd-bottom-with-opentab div.videoOsd-hideWithOpenTab.videoOsdBottom-buttons-topright,
-.videoosd-bottom-with-opentab div.videoOsd-hideWithOpenTab.videoOsdBottom-buttons,
-.videoosd-bottom-with-opentab .videoOsd-hideWithOpenTab {
-  display: flex !important;
-}
 
 .osdinfo-overview-text {
   overflow-y: auto;
@@ -1080,7 +914,6 @@ div.videoOsdVolumeControls-top {
 
 .videoOsdBottom .videoOsdSecondaryText-video {
   display: none;
-  color: var(--flexoki-paper);
 }
 
 .videoOsdBottom .videoOsdSecondaryText {
@@ -1118,8 +951,6 @@ span.osd-endsat {
 
 .videoOsdBottom .videoOsd-endsAtText {
   display: none;
-  color: var(--flexoki-paper);
-  font-weight: 500;
 }
 
 .videoOsdBottom h1.videoOsdParentTitle.videoOsdParentTitle-large.videoOsdParentTitle-larger,
@@ -1132,10 +963,7 @@ span.osd-endsat {
   background: linear-gradient(transparent, rgba(var(--flexoki-black-rgb), 0.92)) !important;
 }
 
-.videoOsdBottom-tabs {
-  order: 1 !important;
-}
-
+.videoOsdBottom-tabs,
 .videoosd-tabcontainers {
   order: 1 !important;
 }
@@ -1178,9 +1006,7 @@ span.osd-endsat {
 }
 
 .videoOsdBottom {
-  padding-top: 10px !important;
-  padding-left: min(5ch, 1.5%) !important;
-  padding-right: min(5ch, 1.5%) !important;
+  padding: 10px min(5ch, 1.5%) !important;
 }
 
 .videoOsdText {
@@ -1327,7 +1153,7 @@ span.osd-endsat {
     color: var(--flexoki-paper) !important;
     width: 100% !important;
     border-radius: 10px !important;
-    -webkit-backdrop-filter: saturate(1.5) blur(4em) !important;
+    -webkit-backdrop-filter: saturate(1.5) blur(2em) !important;
     backdrop-filter: saturate(1.5) blur(2em) !important;
     box-sizing: border-box;
     padding: 0.5em 0.7em;
@@ -1366,7 +1192,7 @@ span.osd-endsat {
   color: var(--tx-inverse) !important;
 }
 
-.videoOsdBottom, .videoosd-bottom-with-opentab {
+.videoosd-bottom-with-opentab {
   padding-bottom: 10px !important;
 }
 
@@ -1389,19 +1215,23 @@ span.osd-endsat {
   overflow: hidden !important;
 }
 
-.videoOsd-belowtransportbuttons.flex.focusable.focuscontainer-x.videoOsd-hideWithOpenTab,
-.videoosd-bottom-with-opentab .flex.flex-direction-row.align-items-center.flex-shrink-zero.videoosd-transportbuttons,
-.videoosd-bottom-with-opentab .flex.flex-shrink-zero.justify-content-flex-end.flex-wrap-wrap.videoOsdBottom-buttons-right,
-.videoosd-bottom-with-opentab .flex.flex-direction-row.align-items-center.justify-content-center.videoOsdPositionContainer.focuscontainer-x {
-  display: flex !important;
-}
-
+/* With an OSD tab open (info, chapters, guide...): hide what Emby marks as
+   hide-with-open-tab, but keep the transport controls, position bar and
+   button rows visible. The exceptions must come after the hide rule. */
 .videoosd-bottom-with-opentab .videoOsd-hideWithOpenTab {
   display: none !important;
 }
 
-.videoOsdBottom.flex.videoOsdBottom-remotecontrolcontentvisible.videoOsdBottom-video,
-.videoOsdBottom.flex.videoOsdBottom-remotecontrolcontentvisible.videoOsdBottom-video.videoosd-bottom-with-opentab {
+.videoOsd-belowtransportbuttons.videoOsd-hideWithOpenTab,
+.videoosd-bottom-with-opentab .videoosd-transportbuttons,
+.videoosd-bottom-with-opentab .videoOsdBottom-buttons-right,
+.videoosd-bottom-with-opentab .videoOsdPositionContainer,
+.videoosd-bottom-with-opentab .videoOsdBottom-buttons-topright.videoOsd-hideWithOpenTab,
+.videoosd-bottom-with-opentab .videoOsdBottom-buttons.videoOsd-hideWithOpenTab {
+  display: flex !important;
+}
+
+.videoOsdBottom.videoOsdBottom-remotecontrolcontentvisible.videoOsdBottom-video {
   padding: 1.25em calc(min(5ch, 2%) + env(safe-area-inset-right, 0)) calc(min(0.25em, 1vh) + env(safe-area-inset-bottom, 0)) calc(min(1ch, 2%) + env(safe-area-inset-left, 0)) !important;
   background: linear-gradient(transparent, rgba(var(--flexoki-black-rgb), 0.85)) !important;
 }
@@ -1426,13 +1256,9 @@ span.osd-endsat {
   }
 }
 
-/* Intro skip */
-@supports (color: var(--fake-var)) {
-  @supports (height: calc(3.125em + 2 * max(3em, 4em))) {
-    .upNextContainer, .skipIntroContainer {
-      bottom: max(min(3em, 38vh), calc(var(--osd-height)) * 1.1) !important;
-    }
-  }
+/* Intro skip / up next: sit just above the OSD (--osd-height is set by Emby) */
+.upNextContainer, .skipIntroContainer {
+  bottom: max(min(3em, 38vh), calc(var(--osd-height) * 1.1)) !important;
 }
 
 .btnSkipIntro {
@@ -1483,6 +1309,7 @@ span.osd-endsat {
 
 .mouseIdle .upNextContainer.upNextDialog {
   background: transparent !important;
+  -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   box-shadow: none !important;
 }
@@ -1637,10 +1464,6 @@ h2.upNextDialog-nextVideoText {
   padding-top: 0.82em;
 }
 
-.verticalSection.section0 .itemsContainer .cardPadder-backdrop {
-  box-shadow: 0 10px 10px rgba(var(--flexoki-black-rgb), 0.35);
-}
-
 .defaultCardBackground0, .defaultCardBackground1, .defaultCardBackground2,
 .defaultCardBackground3, .defaultCardBackground4, .defaultCardBackground5,
 .defaultCardBackground6, .defaultCardBackground7, .defaultCardBackground8,
@@ -1655,14 +1478,7 @@ h2.upNextDialog-nextVideoText {
   margin: 2px;
 }
 
-.skinHeader-withBackground {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-
-.mainDrawer,
-.mainDrawer.focuscontainer-y.scrollY.hiddenScrollY-hover.scrollY-mini.drawer-open.drawer-docked,
-.mainDrawer.focuscontainer-y.scrollY.hiddenScrollY-hover.scrollY-mini.drawer-open {
+.mainDrawer {
   background: var(--surface-translucent) !important;
 }
 
@@ -1682,19 +1498,17 @@ h2.upNextDialog-nextVideoText {
   }
 }
 
-@media (min-width: 80em) {
-  .backdropContainer-withfulldrawer, .skinBody-withFullDrawer .page {
-    left: 0 !important;
-  }
-}
-
+/* Header: room for the mini drawer on the left, no blur by default
+   (the tabbed header re-enables blur in section 3). */
 .skinHeader {
   height: auto !important;
   min-height: 45px !important;
   box-sizing: content-box;
   padding: 1em 1em 1em 7em !important;
   margin: 0 auto;
+  -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
+  view-transition-name: none !important;
 }
 
 .withHeaderTabs .skinHeader {
@@ -1702,10 +1516,6 @@ h2.upNextDialog-nextVideoText {
 }
 
 @media (min-width: 50em) {
-  .skinHeader-withfulldrawer {
-    padding: 1em 1em 1em 7em !important;
-  }
-
   .homeSectionsContainer h2.sectionTitle-cards {
     font-size: 0.97em;
     font-weight: 500;
@@ -1720,12 +1530,12 @@ h2.upNextDialog-nextVideoText {
     padding-bottom: 1.2em;
   }
 
-  .backdropContainer-withfulldrawer, .skinBody-withFullDrawer {
+  .skinBody-withFullDrawer {
     left: 0 !important;
   }
 
-  .skinBody-withFullDrawer .withTabs.page, .skinBody-withFullDrawer .page {
-    padding-left: 0% !important;
+  .skinBody-withFullDrawer .page {
+    padding-left: 0 !important;
   }
 
   .mainDrawer.drawer-docked.mainDrawer-mini {
@@ -1747,9 +1557,10 @@ h2.upNextDialog-nextVideoText {
     backdrop-filter: saturate(1.5) blur(4em);
   }
 
+  /* Expanded drawer: on hover, as a flyout, or when opened undocked */
   .mainDrawer:not(.mainDrawer-mini):hover,
   .mainDrawer.drawer-flyout,
-  .mainDrawer:not(.drawer-docked).focuscontainer-y.emby-scroller.scrollY.scrollFrameY.hiddenScrollY-hover.scrollY-mini.drawer-open {
+  .mainDrawer.drawer-open.emby-scroller.scrollY:not(.drawer-docked) {
     width: 15em;
   }
 
@@ -1882,19 +1693,8 @@ h2.upNextDialog-nextVideoText {
   }
 }
 
-.headerLeft .pageTitleWithDefaultLogo {
-  display: none !important;
-}
-
 .tabs-viewmenubar.emby-tabs {
   margin-left: 20px;
-}
-
-.tabs-viewmenubar-backgroundcontainer-backdropfilter,
-.tabs-viewmenubar-backgroundcontainer {
-  background: transparent !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
 }
 
 .formDialogHeader:not(.formDialogHeader-clear) {
@@ -1903,6 +1703,7 @@ h2.upNextDialog-nextVideoText {
 
 .formDialogFooter:not(.formDialogFooter-clear) {
   background-color: var(--bg-elevated) !important;
+  background-image: none !important;
 }
 
 @media (min-width: 115em) {
@@ -1913,7 +1714,7 @@ h2.upNextDialog-nextVideoText {
 }
 
 @media (min-width: 80em) {
-  .skinBody-withFullDrawer .withTabs.page, .skinBody-withFullDrawer .page {
+  .skinBody-withFullDrawer .page {
     padding-left: 10rem !important;
   }
 
@@ -1935,7 +1736,7 @@ h2.upNextDialog-nextVideoText {
   background: transparent !important;
 }
 
-/* Fix #2: Persistent border on cards/posters before hover */
+/* Cards & posters: subtle shadow and a persistent border before hover */
 .cardPadder-portrait, .cardPadder-backdrop, .cardPadder-square,
 .cardContent-background, .defaultCardBackground {
   box-shadow: 0 0 10px rgba(var(--flexoki-black-rgb), 0.2) !important;
@@ -1948,10 +1749,6 @@ h2.upNextDialog-nextVideoText {
 .card:not(.bannerCard) .cardPadder-square {
   border: 1px solid var(--ui-border) !important;
   box-sizing: border-box;
-}
-
-.skinHeader {
-  view-transition-name: none !important;
 }
 
 .item-multiselected .cardImageContainer,
@@ -1995,7 +1792,7 @@ h2.upNextDialog-nextVideoText {
   display: flex !important;
 }
 
-.skinHeader.focuscontainer-x.focuscontainer-up.headroom.flex.align-items-center.flex-grow.headerTop.skinHeader-withBackground.adjustHeaderForEmbeddedScroll.skinHeader-withfulldrawer.headerTop-withSectionTabs.headroomDisabled .selectionCommandsPanel {
+.skinHeader.skinHeader-withfulldrawer.headerTop-withSectionTabs.headroomDisabled .selectionCommandsPanel {
   left: 80px !important;
 }
 
@@ -2009,10 +1806,6 @@ h2.upNextDialog-nextVideoText {
 
 .detailImageContainerCard-cardBox {
   margin: 0 !important;
-}
-
-.mediaInfoPrimary .mediaInfoItem-border {
-  border: 0 !important;
 }
 
 div.verticalSection.chaptersSection .emby-scroller .cardImage {
@@ -2130,13 +1923,9 @@ form.verticalFieldItem.trackSelections .selectLabelText {
   border-radius: 0.6em;
 }
 
-.detailButtons .btnPlaystate[data-played="false"] i.playstatebutton-icon,
 .detailButtons .md-icon,
-.detailButtons .playButtonText {
-  color: var(--tx-normal) !important;
-}
-
-.detailButtons .btnPlaystate[data-played="true"] i.playstatebutton-icon,
+.detailButtons .playButtonText,
+.detailButtons .btnPlaystate i.playstatebutton-icon,
 .detailButtons .btnPlaystate[data-played="false"] i.playstatebutton-icon:not(.playstatebutton-icon-played):hover,
 .detailButtons .btnPlaystate[data-played="false"]:hover i.playstatebutton-icon:not(.playstatebutton-icon-played) {
   color: var(--tx-normal) !important;
@@ -2314,11 +2103,6 @@ i.md-icon.detailButton-icon {
   max-width: 290px !important;
 }
 
-.details-additionalContent.padded-bottom-page.details-additionalContent-withbackdrop {
-  display: flex;
-  flex-direction: column;
-}
-
 .listItemImage.listItemImage-large.listItemImage-backdrop.coveredImage {
   background-size: 100%;
 }
@@ -2336,12 +2120,8 @@ button.itemAction.cardContent-button.cardContent.cardImageContainer.cardContent-
   order: 3 !important;
 }
 
-.cardIndicator.cardCountIndicator.CountIndicator.countIndicator {
-  color: var(--tx-inverse);
-}
-
+/* Detail page section order */
 div.verticalSection.seriesItemsSection { order: 1; }
-div.verticalSection.itemNextUpSection { order: 2; }
 div.verticalSection.peopleSection { order: 3; margin-top: 20px; }
 div.verticalSection.linksSection { order: 3; }
 
@@ -2402,12 +2182,6 @@ div.verticalSection.audioVideoMediaInfo .mediaSource.emby-scrollbuttons-scroller
   contain: unset !important;
 }
 
-@media (max-width: 600px) {
-  .verticalSection.seriesItemsSection .itemsContainer:not(.allEpisodesItemsContainer) {
-    width: 100% !important;
-  }
-}
-
 .verticalSection.seriesItemsSection .card.portraitCard.card-hoverable.focusable,
 .verticalSection.seriesItemsSection .card.squareCard.card-hoverable.focusable {
   float: left;
@@ -2431,7 +2205,6 @@ div.verticalSection.audioVideoMediaInfo .mediaSource.emby-scrollbuttons-scroller
 
 @media (min-width: 115em) {
   .listItemMediaInfo.listItemBodyText.listItemBodyText-secondary.listItemBodyText-nowrap {
-    color: var(--tx-muted);
     margin: 10px 0;
   }
 
@@ -2530,8 +2303,9 @@ div.verticalSection.audioVideoMediaInfo .mediaSource.emby-scrollbuttons-scroller
   border-bottom-width: 0 !important;
 }
 
-.detailImageContainer.detailImageContainer-main.flex.flex-direction-column.justify-content-center.itemsContainer.detailImageContainer-hidemobile.detailImageContainer-backdrop.generalItemsContainer,
-.detailImageContainer.detailImageContainer-main.flex.flex-direction-column.justify-content-center.itemsContainer.detailImageContainer-hidemobile.detailImageContainer-fourThree.generalItemsContainer {
+/* Landscape (backdrop / 4:3) primary image sits to the right of the text */
+.detailImageContainer-main.detailImageContainer-hidemobile.detailImageContainer-backdrop,
+.detailImageContainer-main.detailImageContainer-hidemobile.detailImageContainer-fourThree {
   order: 2;
   width: clamp(35vw, 49.5em, 28vw) !important;
   margin-right: 0 !important;
@@ -2749,8 +2523,7 @@ i.listItemIndicator.listItemPlayedIndicator.playedIndicator.md-icon {
   display: none;
 }
 
-.virtualScrollItem.listItem.itemAction.focusable.listItemCursor.listItem-hoverable.listItem-largeImage.listItem-withContentWrapper.detailsListItem,
-.listItem.itemAction.focusable.listItemCursor.listItem-hoverable.listItem-withContentWrapper.detailsListItem,
+/* Clip the played-ribbon pseudo-element to the list row */
 .listItem.itemAction.listItemCursor.listItem-hoverable.detailsListItem {
   overflow: hidden !important;
 }
@@ -2805,32 +2578,30 @@ i.listItemIndicator.listItemPlayedIndicator.playedIndicator.md-icon {
   padding: 0 !important;
 }
 
-.videoOsdBottom-buttons.flex.align-items-center.flex-direction-row.focuscontainer-x.focusable.videoOsd-customFont.videoOsdBottom-buttons-remotecontrol.videoOsd-customFont-remotecontrol {
+/* Remote-control ("now playing") view: center the button rows. These must
+   outrank the open-tab display:flex exceptions in section 6, hence the
+   extra classes. */
+.videoOsdBottom-buttons.videoOsdBottom-buttons-remotecontrol.videoOsd-customFont.videoOsd-customFont-remotecontrol,
+.videoOsdBottom-contentbuttons.videoOsd-customFont.videoOsd-customFont-remotecontrol,
+.videoOsdBottom-buttons-remotecontrol .flex.flex-direction-row.flex-grow.align-items-center.flex-shrink-zero {
   display: inline-block !important;
   text-align: center !important;
+}
+
+.videoOsdBottom-buttons.videoOsdBottom-buttons-remotecontrol.videoOsd-customFont.videoOsd-customFont-remotecontrol {
   width: auto !important;
 }
 
-.videoOsdBottom-contentbuttons.flex.align-items-center.justify-content-center.flex-direction-row.focuscontainer-x.focusable.videoOsd-customFont.videoOsd-customFont-remotecontrol {
-  display: inline-block !important;
-  text-align: center !important;
-}
-
-.videoOsdBottom-buttons.flex.align-items-center.flex-direction-row.focuscontainer-x.focusable.videoOsd-customFont.videoOsdBottom-buttons-remotecontrol.videoOsd-customFont-remotecontrol .flex.flex-direction-row.flex-grow.align-items-center.flex-shrink-zero {
-  display: inline-block !important;
-  text-align: center !important;
-}
-
-.videoOsdBottom-buttons.flex.align-items-center.flex-direction-row.focuscontainer-x.focusable.videoOsd-customFont.videoOsdBottom-buttons-remotecontrol.videoOsd-customFont-remotecontrol .flex.flex-shrink-zero.justify-content-flex-end.flex-wrap-wrap.videoOsdBottom-buttons-right.videoOsdBottom-buttons-right-remotecontrol .videoOsdVolumeControls.flex.flex-direction-row.align-items-center.hide-mouse-idle-tv {
-  float: right;
-  margin: 10px 0;
-}
-
-.videoOsdBottom-buttons.flex.align-items-center.flex-direction-row.focuscontainer-x.focusable.videoOsd-customFont.videoOsdBottom-buttons-remotecontrol.videoOsd-customFont-remotecontrol .flex.flex-shrink-zero.justify-content-flex-end.flex-wrap-wrap.videoOsdBottom-buttons-right.videoOsdBottom-buttons-right-remotecontrol {
+.videoOsdBottom-buttons-remotecontrol .videoOsdBottom-buttons-right.videoOsdBottom-buttons-right-remotecontrol {
   display: inline-block !important;
   text-align: center !important;
   vertical-align: bottom !important;
   width: auto !important;
+}
+
+.videoOsdBottom-buttons-remotecontrol .videoOsdBottom-buttons-right-remotecontrol .videoOsdVolumeControls {
+  float: right;
+  margin: 10px 0;
 }
 
 .videoOsdBottom-remotecontrol .listItemOverlayButton-imagehover {
@@ -2943,8 +2714,6 @@ img.recordingDialog-img {
   margin-bottom: 0 !important;
 }
 
-.card.portraitCard .cardBox,
-.card.squareCard .cardBox,
 .card:not(.bannerCard) .cardBox {
   padding: 0 !important;
   margin-top: 0 !important;
@@ -2952,8 +2721,6 @@ img.recordingDialog-img {
   overflow: hidden !important;
 }
 
-.card.portraitCard .cardImageContainer,
-.card.squareCard .cardImageContainer,
 .card:not(.bannerCard) .cardImageContainer {
   margin: 0 !important;
   padding: 0 !important;
@@ -2962,8 +2729,6 @@ img.recordingDialog-img {
   overflow: hidden !important;
 }
 
-.card.portraitCard .cardPadder-portrait,
-.card.squareCard .cardPadder-square,
 .card:not(.bannerCard) .cardPadder-portrait,
 .card:not(.bannerCard) .cardPadder-square,
 .card:not(.bannerCard) .cardPadder-backdrop {
@@ -2982,20 +2747,14 @@ img.recordingDialog-img {
   display: block !important;
 }
 
-/* ==========================================================================
-   LIGHT THEME READABILITY & ACTIVE TAB FIXES
-   ========================================================================== */
+/* --------------------------------------------------------------------------
+   10. ACTIVE TABS & TEXT CONTRAST (keep this section last)
+   These override colors set earlier in the file and in Emby's own CSS, so
+   they rely on coming last. They follow --tx-normal / --tx-muted, which makes
+   text readable in both light and dark modes.
+   -------------------------------------------------------------------------- */
 
-/* 1. Card text: force dark text on light themes */
-html:has(:is([style*="color-scheme: light"])) .cardText,
-html:has(:is([style*="color-scheme: light"])) .cardText a,
-html:has(:is([style*="color-scheme: light"])) .cardText button,
-html:has(:is([style*="color-scheme: light"])) .cardText-first,
-html:has(:is([style*="color-scheme: light"])) .cardText-secondary {
-  color: var(--flexoki-black) !important;
-}
-
-/* Fallback when light option is uncommented in Section 2 */
+/* Card titles and secondary lines */
 .cardText,
 .cardText a,
 .cardText button,
@@ -3004,9 +2763,8 @@ html:has(:is([style*="color-scheme: light"])) .cardText-secondary {
   color: var(--tx-normal) !important;
 }
 
-/* 2. Drawer & section menu headings: dark ink instead of white on light surfaces */
+/* Drawer & section headings */
 .mainDrawer,
-.mainDrawer .emby-collapsible-title,
 .mainDrawer .navDrawerListItemBody,
 .mainDrawer .navMenuOption,
 .mainDrawer .navMenuOption i,
@@ -3015,36 +2773,23 @@ html:has(:is([style*="color-scheme: light"])) .cardText-secondary {
   color: var(--tx-normal) !important;
 }
 
-/* 3. Selected top menu tab: primary accent background + light text */
-.headerMiddle .emby-tab-button-active,
-.headerMiddle .emby-tab-button[aria-selected="true"],
-.headerMiddle.sectionTabs .emby-tab-button-active,
-.headerMiddle.sectionTabs .emby-tab-button[aria-selected="true"],
+/* Selected tab, everywhere: accent fill + light text */
 .emby-tab-button-active,
 .emby-tab-button[aria-selected="true"] {
-  background-color: var(--theme-primary-color) !important;
-  color: var(--flexoki-paper) !important;
+  background-color: var(--tab-active-bg) !important;
+  color: var(--tab-active-text) !important;
 }
 
-/* ==========================================================================
-   TOP MENU ACTIVE TAB FIX (ACCENT FILL + LIGHT TEXT)
-   ========================================================================== */
-
-:root,
-:not(.layout-tv):root {
-  --tab-active-bg: var(--theme-primary-color);
-  --tab-active-text: var(--flexoki-paper);
-}
-
+/* Header and view-menu tabs also drop Emby's own background image and
+   pseudo-element highlight */
 .skinHeader .headerMiddle .emby-tab-button.emby-tab-button-active,
 .skinHeader .headerMiddle .emby-tab-button[aria-selected="true"],
 .headerMiddle.sectionTabs.headerMiddle-withSectionTabs .emby-tab-button.emby-tab-button-active,
 .headerMiddle.sectionTabs.headerMiddle-withSectionTabs .emby-tab-button[aria-selected="true"],
 .tabs-viewmenubar .emby-tab-button.emby-tab-button-active,
 .tabs-viewmenubar .emby-tab-button[aria-selected="true"] {
-  background: var(--theme-primary-color) !important;
-  background-color: var(--theme-primary-color) !important;
-  color: var(--flexoki-paper) !important;
+  background: var(--tab-active-bg) !important;
+  color: var(--tab-active-text) !important;
 }
 
 .skinHeader .headerMiddle .emby-tab-button.emby-tab-button-active::before,
@@ -3054,20 +2799,16 @@ html:has(:is([style*="color-scheme: light"])) .cardText-secondary {
 .tabs-viewmenubar .emby-tab-button.emby-tab-button-active::before,
 .tabs-viewmenubar .emby-tab-button[aria-selected="true"]::before {
   background: transparent !important;
-  background-color: transparent !important;
 }
 
 .skinHeader .headerMiddle .emby-tab-button.emby-tab-button-active .emby-button-foreground,
 .skinHeader .headerMiddle .emby-tab-button[aria-selected="true"] .emby-button-foreground,
 .tabs-viewmenubar .emby-tab-button.emby-tab-button-active .emby-button-foreground,
 .tabs-viewmenubar .emby-tab-button[aria-selected="true"] .emby-button-foreground {
-  color: var(--flexoki-paper) !important;
+  color: var(--tab-active-text) !important;
 }
 
-/* ==========================================================================
-   SEARCH & HEADER ACTION ICONS (LIGHT/DARK CONTRAST FIX)
-   ========================================================================== */
-
+/* Header action icons & drawer search */
 .skinHeader .headerRight button,
 .skinHeader .headerRight i.md-icon,
 .skinHeader .headerSearchButton,
@@ -3082,10 +2823,9 @@ html:has(:is([style*="color-scheme: light"])) .cardText-secondary {
   color: var(--tx-muted) !important;
 }
 
-/* ==========================================================================
-   ACTIVITY / LIST SECONDARY & TIMESTAMP TEXT (LIGHT/DARK CONTRAST FIX)
-   ========================================================================== */
-
+/* List secondary text & timestamps (activity log, dashboard, dialogs).
+   The .dialog/.mainDrawer variants are deliberate: they outrank the
+   primary-text rule right below, so those lists stay muted. */
 .listItemBodyText,
 .listItemBodyText-secondary,
 .listItem-secondary,
@@ -3102,10 +2842,8 @@ html:has(:is([style*="color-scheme: light"])) .cardText-secondary {
   color: var(--tx-normal) !important;
 }
 
-/* ==========================================================================
-   FORM DESCRIPTIONS, CAPTIONS & SECONDARY TEXT (LIGHT/DARK CONTRAST FIX)
-   ========================================================================== */
-
+/* Form descriptions, captions & secondary text. The scoped variants outrank
+   the global link color (a:not(.emby-button)) in section 4. */
 .fieldDescription,
 .checkboxFieldDescription,
 .selectFieldDescription,
