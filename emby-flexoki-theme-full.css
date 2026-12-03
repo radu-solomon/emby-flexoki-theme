@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.3)
+   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.4)
    Steph Ango's Flexoki palette (https://stephango.com/flexoki) with a custom
    Emby layout: drawer, header tabs, detail pages, OSD/player and dialogs.
 
@@ -110,6 +110,8 @@
   --surface-translucent: rgba(242, 240, 229, 0.72);
   --surface-chip: rgba(16, 15, 15, 0.08);
   --surface-scrim: rgba(255, 252, 240, 0.85);
+  --backdrop-scrim-mid: rgba(255, 252, 240, 0.78);
+  --backdrop-scrim-end: rgba(255, 252, 240, 0.45);
   --backdrop-glow-1: rgba(var(--accent-600-rgb), 0.16);
   --backdrop-glow-2: rgba(var(--accent-companion-rgb), 0.12);
   --ui-border: var(--flexoki-150);
@@ -123,6 +125,17 @@
   --retro-glow: rgba(var(--accent-600-rgb), 0.35);
   --select-highlight: var(--accent-600);
   --select-highlight-subtle: rgba(var(--accent-600-rgb), 0.35);
+
+  --emby-accent-h: var(--accent-600-h);
+  --emby-accent-s: var(--accent-600-s);
+  --emby-accent-l: var(--accent-600-l);
+  --emby-bg-hsl-h: 48;   --emby-bg-hsl-s: 100%;  --emby-bg-hsl-l: 97.1%;
+  --emby-text-hsl-h: 0;  --emby-text-hsl-s: 3.2%; --emby-text-hsl-l: 6.1%;
+  --emby-raised-hsl-h: 50.8; --emby-raised-hsl-s: 20.6%; --emby-raised-hsl-l: 87.6%;
+  --emby-card-hsl-h: 50.8;   --emby-card-hsl-s: 33.3%;   --emby-card-hsl-l: 92.4%;
+  --input-bg: var(--flexoki-paper);
+  --input-border: var(--flexoki-300);
+  --input-border-strong: var(--flexoki-500);
 }
 
 /* === DARK === */
@@ -135,6 +148,8 @@
   --surface-translucent: rgba(28, 27, 26, 0.72);
   --surface-chip: rgba(255, 252, 240, 0.10);
   --surface-scrim: rgba(16, 15, 15, 0.85);
+  --backdrop-scrim-mid: rgba(16, 15, 15, 0.55);
+  --backdrop-scrim-end: transparent;
   --backdrop-glow-1: rgba(var(--accent-400-rgb), 0.22);
   --backdrop-glow-2: rgba(111, 110, 105, 0.18);
   --ui-border: var(--flexoki-850);
@@ -148,6 +163,17 @@
   --retro-glow: rgba(var(--accent-400-rgb), 0.45);
   --select-highlight: var(--accent-400);
   --select-highlight-subtle: rgba(var(--accent-400-rgb), 0.45);
+
+  --emby-accent-h: var(--accent-400-h);
+  --emby-accent-s: var(--accent-400-s);
+  --emby-accent-l: var(--accent-400-l);
+  --emby-bg-hsl-h: 0;    --emby-bg-hsl-s: 3.2%;  --emby-bg-hsl-l: 6.1%;
+  --emby-text-hsl-h: 54.5; --emby-text-hsl-s: 10.1%; --emby-text-hsl-l: 78.6%;
+  --emby-raised-hsl-h: 30; --emby-raised-hsl-s: 2.6%; --emby-raised-hsl-l: 15.3%;
+  --emby-card-hsl-h: 30;   --emby-card-hsl-s: 3.7%;   --emby-card-hsl-l: 10.6%;
+  --input-bg: var(--flexoki-900);
+  --input-border: var(--flexoki-600);
+  --input-border-strong: var(--flexoki-500);
 }
 */
 
@@ -164,6 +190,8 @@
   --accent-400-rgb: 209, 77, 65;
   --accent-600-rgb: 175, 48, 41;
   --accent-companion-rgb: 188, 82, 21;
+  --accent-400-h: 5; --accent-400-s: 61%; --accent-400-l: 53.7%;
+  --accent-600-h: 3.1; --accent-600-s: 62%; --accent-600-l: 42.4%;
 }
 
 /* === ORANGE === */
@@ -175,6 +203,8 @@
   --accent-400-rgb: 218, 112, 44;
   --accent-600-rgb: 188, 82, 21;
   --accent-companion-rgb: 173, 131, 1;
+  --accent-400-h: 23.4; --accent-400-s: 70.2%; --accent-400-l: 51.4%;
+  --accent-600-h: 21.9; --accent-600-s: 79.9%; --accent-600-l: 41%;
 }
 */
 
@@ -187,6 +217,8 @@
   --accent-400-rgb: 139, 126, 200;
   --accent-600-rgb: 94, 64, 157;
   --accent-companion-rgb: 36, 131, 123;
+  --accent-400-h: 250.5; --accent-400-s: 40.2%; --accent-400-l: 63.9%;
+  --accent-600-h: 259.4; --accent-600-s: 42.1%; --accent-600-l: 43.3%;
 }
 */
 
@@ -199,13 +231,14 @@
   --accent-400-rgb: 58, 169, 159;
   --accent-600-rgb: 36, 131, 123;
   --accent-companion-rgb: 94, 64, 157;
+  --accent-400-h: 174.6; --accent-400-s: 48.9%; --accent-400-l: 44.5%;
+  --accent-600-h: 174.9; --accent-600-s: 56.9%; --accent-600-l: 32.7%;
 }
 */
 
 /* ---- 2c. DERIVED TOKENS (same for every mode/accent) ---------------------- */
 :root {
   /* Emby reads these variables directly. */
-  --theme-primary-color-hue: var(--theme-primary-color);
   --theme-primary-color-lightened: var(--accent-500);
   --theme-accent-text-color-darkbg: var(--accent-400);
   --theme-accent-text-color-lightbg: var(--accent-600);
@@ -217,6 +250,54 @@
   /* Selected side menu item */
   --nav-selected-bg: var(--accent-600);
   --nav-selected-text: var(--flexoki-paper);
+
+  /* Corner radius shared by cards, menu selections and tabs (Emby's card radius) */
+  --ui-radius: 0.6em;
+}
+
+/* ---- 2d. EMBY THEME BRIDGE ------------------------------------------------
+   Emby's built-in themes (Dark, Light, Black...) and its accent picker build
+   most colors from HSL parts: background, text, accent, buttons, cards and
+   inputs. Pointing those parts at Flexoki makes Emby's own widgets (toggles,
+   checkboxes, focus rings, menus, dialogs) follow the mode and accent chosen
+   above, whichever Emby theme or accent is selected in Display settings.
+   The repeated :root outranks Emby's `.accent-x:root` and `.dialog` rules. */
+:root:root:root,
+:root .dialog,
+:root .sidedrawer-undocked {
+  --background-hue: var(--emby-bg-hsl-h);
+  --background-saturation: var(--emby-bg-hsl-s);
+  --background-lightness: var(--emby-bg-hsl-l);
+
+  --theme-text-color-hue: var(--emby-text-hsl-h);
+  --theme-text-color-saturation: var(--emby-text-hsl-s);
+  --theme-text-color-lightness: var(--emby-text-hsl-l);
+
+  --theme-primary-color-hue: var(--emby-accent-h);
+  --theme-primary-color-saturation: var(--emby-accent-s);
+  --theme-primary-color-lightness: var(--emby-accent-l);
+  --theme-accent-text-color: var(--theme-primary-color);
+  --theme-accent-text-color-alt: var(--theme-primary-color);
+  --theme-accent-text-color-darkbg-alt: var(--accent-400);
+  --theme-accent-text-color-lightbg-alt: var(--accent-600);
+
+  --button-background-hue: var(--emby-raised-hsl-h);
+  --button-background-saturation: var(--emby-raised-hsl-s);
+  --button-background-lightness: var(--emby-raised-hsl-l);
+  --card-background-hue: var(--emby-card-hsl-h);
+  --card-background-saturation: var(--emby-card-hsl-s);
+  --card-background-lightness: var(--emby-card-hsl-l);
+  --input-background-hue: var(--emby-raised-hsl-h);
+  --input-background-saturation: var(--emby-raised-hsl-s);
+  --input-background-lightness: var(--emby-raised-hsl-l);
+}
+
+/* Primary buttons (Save, Sign In...) use the accent; Emby resets these
+   on .button-submit, so restate them there. */
+:root .button-submit {
+  --button-background-hue: var(--emby-accent-h);
+  --button-background-saturation: var(--emby-accent-s);
+  --button-background-lightness: var(--emby-accent-l);
 }
 
 /* Emby's own surface variables (desktop/mobile layouts only, not TV) */
@@ -387,7 +468,7 @@ textarea.txtCustomCss {
 .headerMiddle .emby-tab-button,
 .headerMiddle.sectionTabs .emby-tab-button {
   color: var(--tx-normal);
-  border-radius: 999px;
+  border-radius: var(--ui-radius);
 }
 
 /* Header over a backdrop (detail pages): fully transparent, no blur.
@@ -406,9 +487,9 @@ textarea.txtCustomCss {
 .emby-input, .emby-textarea, .emby-select,
 span.checkboxLabel-lockedfield.checkboxLabel-lockedfield-embeddedintofield.checkboxLabel,
 span.checkboxLabel-lockedfield.checkboxLabel-lockedfield-standalone.checkboxLabel {
-  background: var(--bg-secondary) !important;
+  background: var(--input-bg) !important;
   color: var(--tx-normal) !important;
-  border-color: var(--ui-border);
+  border-color: var(--input-border) !important;
 }
 
 .emby-select-wrapper-inline-disabled {
@@ -432,10 +513,27 @@ span.checkboxLabel-lockedfield.checkboxLabel-lockedfield-standalone.checkboxLabe
   font-weight: 500 !important;
 }
 
+/* One focus ring only: the accent border. Emby adds its own box-shadow ring
+   on top, which showed as a double border (PIN screen, forms). */
 .emby-input:focus,
 .emby-textarea:focus,
 .emby-select:focus {
   border-color: var(--theme-primary-color) !important;
+  box-shadow: none !important;
+}
+
+/* Emby only hides number spinners on TV; hide them where it asks to (PIN) */
+.emby-input-hide-spin-button { -moz-appearance: textfield; }
+.emby-input-hide-spin-button::-webkit-outer-spin-button,
+.emby-input-hide-spin-button::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+/* PIN prompt: drop the 14em blank space Emby reserves under the form */
+.profilePinDialogContentInner {
+  padding-bottom: 2em !important;
 }
 
 /* Always show the header back button, even when Emby adds its .hide class */
@@ -477,6 +575,17 @@ input.searchfields-txtSearch {
 
 .cardContent-shadow {
   background-color: transparent !important;
+}
+
+/* Toggle and checkbox outlines when off: a neutral Flexoki grey instead of
+   Emby's tinted track (yellowish on paper) or the text color. */
+.emby-toggle:not(:checked) ~ .toggleSwitch {
+  background: var(--input-border) !important;
+}
+
+.emby-checkbox:not(:checked) + .checkboxLabel::before {
+  border-color: var(--input-border-strong) !important;
+  background-color: var(--input-bg) !important;
 }
 
 .emby-toggle:checked + .toggleLabel::before {
@@ -1498,7 +1607,7 @@ h2.upNextDialog-nextVideoText {
 @media (min-width: 50em) {
   .itemBackgroundContainer.withBackdrop:not(.backgroundContainer-transparent),
   .backgroundContainer.withBackdrop:not(.backgroundContainer-transparent) {
-    background: linear-gradient(77deg, var(--surface-scrim) 0, rgba(var(--flexoki-black-rgb), 0.55) 55%, transparent 100%) !important;
+    background: linear-gradient(77deg, var(--surface-scrim) 0, var(--backdrop-scrim-mid) 55%, var(--backdrop-scrim-end) 100%) !important;
   }
 }
 
@@ -2782,8 +2891,19 @@ img.recordingDialog-img {
    because paper text on the 400 shades is too faint (cyan-400 is 2.8:1;
    every 600 shade is 4.4:1 or better). The icon selector matches the
    (0,3,1) icon color rule in section 4 and wins by coming later. */
-.mainDrawer .navMenuOption-selected {
+/* Emby draws the selection on .listItem-content-bg (rounded) and its
+   ::before; fill that with the accent and round it like the cards. */
+.mainDrawer .navMenuOption-selected .listItem-content-bg {
   background-color: var(--nav-selected-bg) !important;
+  border-radius: var(--ui-radius) !important;
+}
+
+/* Library/collection items without artwork show a placeholder tile behind
+   the icon; drop it on the selected item so the light icon sits on the
+   accent instead of a light tile. */
+.mainDrawer .navMenuOption-selected .navDrawerListItemImageContainer {
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 .mainDrawer .navMenuOption-selected,
@@ -2800,6 +2920,39 @@ img.recordingDialog-img {
 .mainDrawer .navMenuOption-selected .listItemBodyText,
 .mainDrawer .navMenuOption-selected .listItemBodyText-secondary {
   color: var(--nav-selected-text) !important;
+}
+
+/* Pop-up menus (user menu, settings, sort, "..." menus): hover/focus uses
+   the same accent highlight as the side menu, with light text and icons.
+   The icons sit inside the highlight instead of on a light disc. */
+.actionSheet .listItem-hoverable:hover .listItem-content-bg::before,
+.actionSheet .listItem:focus-visible .listItem-content-bg::before {
+  background: var(--nav-selected-bg) !important;
+}
+
+.actionSheet .listItem-hoverable:hover .listItemBodyText,
+.actionSheet .listItem-hoverable:hover .listItemIcon,
+.actionSheet .listItem-hoverable:hover .md-icon,
+.actionSheet .listItem:focus-visible .listItemBodyText,
+.actionSheet .listItem:focus-visible .listItemIcon {
+  color: var(--nav-selected-text) !important;
+}
+
+.actionSheet .actionSheetItemImageContainer {
+  box-shadow: none !important;
+}
+
+/* Pop-up notifications ("Settings saved" etc.): accent fill, light text.
+   Emby renders them as .toast.dialog, so this has to outrank the dialog
+   surface rule in section 3. */
+.toast-group .toast.dialog {
+  background-color: var(--nav-selected-bg) !important;
+  color: var(--nav-selected-text) !important;
+  border-color: transparent !important;
+}
+
+.toast-group .toast.dialog * {
+  color: inherit !important;
 }
 
 /* Selected tab, everywhere: accent fill + light text */
