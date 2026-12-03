@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.5)
+   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.6)
    Steph Ango's Flexoki palette (https://stephango.com/flexoki) with a custom
    Emby layout: drawer, header tabs, detail pages, OSD/player and dialogs.
 
@@ -145,6 +145,7 @@
   --star-color: var(--flexoki-yellow-600);
   --row-alt-bg: var(--flexoki-100);
   --row-hover-bg: var(--flexoki-150);
+  --table-header-bg: rgba(var(--accent-600-rgb), 0.12);
   --scrollbar-thumb: var(--flexoki-300);
   --guide-tint: 0.14;
   --guide-chip-text: var(--flexoki-paper);
@@ -196,6 +197,7 @@
   --star-color: var(--flexoki-yellow-400);
   --row-alt-bg: var(--flexoki-900);
   --row-hover-bg: var(--flexoki-850);
+  --table-header-bg: rgba(var(--accent-400-rgb), 0.16);
   --scrollbar-thumb: var(--flexoki-700);
   --guide-tint: 0.22;
   --guide-chip-text: var(--flexoki-black);
@@ -2966,18 +2968,21 @@ img.recordingDialog-img {
 
 /* ---- Zebra-striped list views and tables ---------------------------------
    Library/dashboard lists and data grids alternate rows; hover uses a
-   slightly stronger fill. Season pages and music already stripe in section 9. */
-.vertical-list:not(.trackList) > .listItem:nth-child(even):not(.navMenuOption),
+   slightly stronger fill. Season pages and music already stripe in section 9.
+   Popup menus (action sheets) and dialogs are left alone so they stay one
+   clean surface without stripes or divider lines. */
+.view .vertical-list:not(.trackList) > .listItem:nth-child(even):not(.navMenuOption),
 .dataGridItem:nth-child(even) {
   background-color: var(--row-alt-bg) !important;
 }
 
-.vertical-list:not(.trackList) > .listItem:nth-child(odd):not(.navMenuOption),
+.view .vertical-list:not(.trackList) > .listItem:nth-child(odd):not(.navMenuOption),
 .dataGridItem:nth-child(odd) {
   background-color: transparent !important;
 }
 
-.vertical-list:not(.trackList) > .listItem.listItem-hoverable:hover:not(.navMenuOption),
+.view .vertical-list:not(.trackList) > .listItem.listItem-hoverable:hover:not(.navMenuOption),
+.view .vertical-list:not(.trackList) > .listItem.listItem-hoverable:focus-within:not(.navMenuOption),
 .dataGridItem:hover {
   background-color: var(--row-hover-bg) !important;
 }
@@ -2986,14 +2991,50 @@ img.recordingDialog-img {
   background-color: transparent !important;
 }
 
-.vertical-list:not(.trackList) > .listItem:not(.navMenuOption),
+.view .vertical-list:not(.trackList) > .listItem:not(.navMenuOption),
 .dataGridItem {
   border-radius: var(--ui-radius);
 }
 
+/* Emby draws its own hover box and divider line inside each row, offset
+   from the row edges. In striped lists the row itself carries the fill,
+   so those inner layers are switched off and the content gets even padding. */
+.view .vertical-list:not(.trackList) > .listItem:not(.navMenuOption) .listItem-content::before,
+.view .vertical-list:not(.trackList) > .listItem:not(.navMenuOption)::before {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.view .vertical-list:not(.trackList) > .listItem:not(.navMenuOption) .listItem-border::after,
+.view .vertical-list:not(.trackList) > .listItem:not(.navMenuOption).listItem-border::after {
+  display: none !important;
+}
+
+.view .vertical-list:not(.trackList) > .listItem:not(.navMenuOption) {
+  padding-left: 0.6em !important;
+  padding-right: 0.6em !important;
+  box-sizing: border-box;
+}
+
+/* Popup menus: one plain surface, no stripes or lines. */
+.actionSheet .listItem,
+.actionSheet .listItem:nth-child(even) {
+  background-color: transparent !important;
+}
+
+.actionSheet .listItem-border::after,
+.actionSheet .listItem.listItem-border::after {
+  display: none !important;
+}
+
+.actionSheet .listItem:hover,
+.actionSheet .listItem:focus {
+  background-color: var(--row-hover-bg) !important;
+}
+
 /* ---- Table headers (logs, dashboard lists, table view) ------------------- */
 .dataGridHeader .dataGridHeader-content-inner {
-  background: var(--bg-elevated) !important;
+  background: var(--table-header-bg) !important;
   border-bottom: 2px solid var(--theme-primary-color) !important;
   border-radius: var(--ui-radius) var(--ui-radius) 0 0;
 }
@@ -3009,6 +3050,25 @@ img.recordingDialog-img {
 
 .dataGridHeader .dataGridItemCell-button {
   color: var(--theme-accent-text-color) !important;
+}
+
+/* Plain HTML tables (plugin pages, server info): same header tint and one
+   consistent border color in both modes. */
+.view table, .dialog table {
+  border-color: var(--ui-border) !important;
+}
+
+.view table th, .view table td,
+.dialog table th, .dialog table td {
+  border-color: var(--ui-border) !important;
+}
+
+.view table thead th, .view table > tr:first-child > th,
+.view table tbody > tr:first-child > th,
+.dialog table thead th {
+  background: var(--table-header-bg) !important;
+  color: var(--theme-accent-text-color) !important;
+  border-bottom: 2px solid var(--theme-primary-color) !important;
 }
 
 /* ---- Group titles in settings (Maintenance Mode, Advanced, ...) ---------- */
@@ -3043,9 +3103,11 @@ legend:not(.hide) {
 }
 
 /* ---- Cancel / Delete buttons: red on hover ------------------------------- */
-.emby-button.button-cancel:hover,
+.button-cancel:hover,
 .emby-button.cancel:hover,
-.emby-button.btnCancel:hover,
+.btnCancel:hover,
+.btnOption[data-id="cancel"]:hover,
+.formDialogFooterItem[data-id="cancel"]:hover,
 .btnDeleteItem:hover,
 .btnDeleteImage:hover {
   background: var(--danger-bg) !important;
@@ -3057,6 +3119,55 @@ legend:not(.hide) {
 .btnDeleteItem:hover .detailButton-icon,
 .btnDeleteItem:hover .detailButton-content {
   color: var(--danger-text) !important;
+}
+
+/* ---- Card action buttons: no grey disc behind the icons ------------------
+   Emby paints the overlay buttons with --button-background-alpha. Zeroing it
+   (plus background and shadow) keeps favorite, played and the three dots as
+   bare icons in every state. The placeholder glyph on cards without an image
+   is hidden on hover so it does not show as a grey box behind play. */
+.card .cardOverlayButton-br .cardOverlayButton-fab,
+.card .cardOverlayButton-br .cardOverlayButton-fab:hover,
+.card .cardOverlayButton-br .cardOverlayButton-fab:focus,
+.card .cardOverlayButton-br .cardOverlayButton-fab:active {
+  --button-background-alpha: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.card:hover .cardImageIcon,
+.card:focus-within .cardImageIcon {
+  opacity: 0 !important;
+}
+
+/* ---- Dropdown options and focused field labels ---------------------------
+   Native option lists use the input colors, and a focused field's label
+   turns accent instead of white. */
+.emby-select > option,
+.emby-select > optgroup {
+  color: var(--tx-normal) !important;
+  background-color: var(--input-bg) !important;
+}
+
+.selectLabel:focus-within > .selectLabelText,
+.emby-textarea-label:focus-within > .emby-textarea-labeltext,
+.inputLabelFocused,
+.selectLabelFocused,
+.textareaLabelFocused {
+  color: var(--theme-accent-text-color) !important;
+}
+
+/* ---- Media info boxes: spaced out and tinted ----------------------------- */
+div.verticalSection.audioVideoMediaInfo .cardBox {
+  margin: 0 0.6em 1.2em 0 !important;
+}
+
+div.verticalSection.audioVideoMediaInfo .cardContent.mediaStreamPadder,
+div.verticalSection.audioVideoMediaInfo .mediaStreamPadder {
+  background-color: var(--bg-elevated) !important;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
 }
 
 /* ---- Page scrollbars ------------------------------------------------------
