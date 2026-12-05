@@ -16,7 +16,7 @@
    ========================================================================== */
 
 /* Must stay the very first rule: @import is ignored after any other rule. */
-@import url('https://fonts.googleapis.com/css2?family=Geom:ital,wght@0,300..900;1,300..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap');
 
 /* Filled Material Symbols icons */
 .md-icon {
@@ -27,7 +27,7 @@
    1. FLEXOKI BASE PALETTE (do not edit)
    -------------------------------------------------------------------------- */
 :root {
-  --font-content: "Geom", -apple-system, BlinkMacSystemFont, "Inter", "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-content: "Manrope", -apple-system, BlinkMacSystemFont, "Inter", "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "Cascadia Code", "IBM Plex Mono", "Roboto Mono", monospace;
 
   --flexoki-black: #100F0F;
