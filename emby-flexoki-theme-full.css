@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.8)
+   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.9)
    Steph Ango's Flexoki palette (https://stephango.com/flexoki) with a custom
    Emby layout: drawer, header tabs, detail pages, OSD/player and dialogs.
 
@@ -111,6 +111,7 @@
 /* === LIGHT (active) === */
 :root {
   color-scheme: light;
+  --text-weight: 500;
   --bg-primary: var(--flexoki-paper);
   --bg-secondary: var(--flexoki-50);
   --bg-elevated: var(--flexoki-100);
@@ -163,6 +164,7 @@
 /*
 :root {
   color-scheme: dark;
+  --text-weight: 400;
   --bg-primary: var(--flexoki-black);
   --bg-secondary: var(--flexoki-950);
   --bg-elevated: var(--flexoki-900);
@@ -396,6 +398,14 @@
 /* --------------------------------------------------------------------------
    3. GLOBAL BACKDROP, TYPOGRAPHY & BASE SURFACES
    -------------------------------------------------------------------------- */
+/* Body text weight per mode (--text-weight in 2a). Dark text on a light
+   background looks thinner than light text on dark, so light mode uses
+   Manrope's medium weight for regular text. Bold text and icons keep their
+   own weights. */
+:root body {
+  font-weight: var(--text-weight);
+}
+
 html {
   background:
     radial-gradient(circle at 0% 100%, var(--backdrop-glow-1) 0%, transparent 70%),
