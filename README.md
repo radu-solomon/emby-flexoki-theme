@@ -28,7 +28,7 @@ Notes:
 
 - Custom CSS only applies to Emby's **web app** (browser and clients that use the
   web app). Native apps such as Android TV, Roku or Emby Theater ignore it.
-- The full layout theme loads the "Geom" font from Google Fonts. If the browser
+- The full layout theme loads the "Manrope" font from Google Fonts. If the browser
   can't reach Google Fonts, it falls back to the system font.
 
 To remove the theme, clear the Custom CSS box, save and hard-refresh.
@@ -47,6 +47,20 @@ before pasting it into Emby:
 
 A block is commented out when it is wrapped in `/*` and `*/`. Everything else in
 the file follows these variables.
+
+## Changing the font (full layout theme)
+
+The full theme uses [Manrope](https://fonts.google.com/specimen/Manrope). To try
+another Google font, change two lines at the top of the file:
+
+1. The `@import` line: replace `family=Manrope:wght@400..800`
+   with the new family, for example `family=Inter:wght@400;500;600;700`.
+2. In section 1, put the new name first in `--font-content`, for example
+   `--font-content: "Inter", -apple-system, ...`.
+
+Fonts that suit the theme: **Inter**, **Figtree**, **Geom** (the previous default), **DM Sans**,
+**Plus Jakarta Sans**, **Outfit**, **Onest**, **IBM Plex Sans** and
+**Atkinson Hyperlegible Next**.
 
 ## Credits
 
