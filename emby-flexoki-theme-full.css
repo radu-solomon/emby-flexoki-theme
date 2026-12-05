@@ -1,12 +1,13 @@
 /* ==========================================================================
-   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.6)
+   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.7)
    Steph Ango's Flexoki palette (https://stephango.com/flexoki) with a custom
    Emby layout: drawer, header tabs, detail pages, OSD/player and dialogs.
 
    HOW TO USE
    Paste this whole file into Emby's Custom CSS field (see README.md).
-   Pick a look in section 2 by leaving exactly ONE mode block (2a) and ONE
-   accent block (2b) uncommented. Default: light mode + red accent.
+   Pick a look in section 2 by leaving exactly ONE mode block (2a), ONE
+   accent block (2b) and ONE side menu block (2c) uncommented.
+   Default: light mode + red accent + auto-hiding side menu.
 
    A NOTE ON !important
    Emby's web client ships its own stylesheet and sets many colors through
@@ -102,7 +103,7 @@
 
 /* --------------------------------------------------------------------------
    2. THEME SELECTION
-   Leave exactly ONE block uncommented in 2a and ONE in 2b.
+   Leave exactly ONE block uncommented in each of 2a, 2b and 2c.
    -------------------------------------------------------------------------- */
 
 /* ---- 2a. MODE -------------------------------------------------------------- */
@@ -270,7 +271,35 @@
 }
 */
 
-/* ---- 2c. DERIVED TOKENS (same for every mode/accent) ---------------------- */
+/* ---- 2c. SIDE MENU ---------------------------------------------------------
+   On desktop widths (60em and up) the docked side menu either shows icons
+   only and expands while you hover it (AUTO-HIDE), or always shows icons
+   and labels, with the page moved over to make room (ALWAYS EXPANDED).
+   Narrower screens always use the auto-hiding menu. */
+
+/* === AUTO-HIDE (active) === */
+:root {
+  --nav-rest-width: 5.5em;
+  --nav-rest-label-opacity: 0;
+  --nav-rest-label-size: 0;
+  --nav-rest-icon-size: 0;
+  --nav-rest-divider: var(--ui-border);
+  --nav-page-offset: 7rem;
+}
+
+/* === ALWAYS EXPANDED === */
+/*
+:root {
+  --nav-rest-width: 15em;
+  --nav-rest-label-opacity: 1;
+  --nav-rest-label-size: 1em;
+  --nav-rest-icon-size: 1.5em;
+  --nav-rest-divider: transparent;
+  --nav-page-offset: 16.5rem;
+}
+*/
+
+/* ---- 2d. DERIVED TOKENS (same for every mode/accent) ---------------------- */
 :root {
   /* Emby reads these variables directly. */
   --theme-primary-color-lightened: var(--accent-500);
@@ -297,7 +326,7 @@
   --guide-repeat-rgb: 135, 133, 128;
 }
 
-/* ---- 2d. EMBY THEME BRIDGE ------------------------------------------------
+/* ---- 2e. EMBY THEME BRIDGE ------------------------------------------------
    Emby's built-in themes (Dark, Light, Black...) and its accent picker build
    most colors from HSL parts: background, text, accent, buttons, cards and
    inputs. Pointing those parts at Flexoki makes Emby's own widgets (toggles,
@@ -1033,8 +1062,35 @@ div.videoOsdVolumeControls-top {
   right: unset;
 }
 
+/* Player header: span the whole top edge. Emby gives this header
+   `contain: strict`, and the layout above left it 0px wide, which clipped
+   the Back button (and Picture-in-Picture/Fullscreen) out of view, so there
+   was no way to close a video. Icons stay light because they sit on video. */
+html .skinHeader.videoOsdHeader:not(.videoOsdHeader-remotecontrol) {
+  left: 0 !important;
+  right: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  padding: 0 1.5em !important;
+  box-sizing: border-box !important;
+}
+
+.videoOsdHeader .headerLeft {
+  width: auto !important;
+}
+
 .videoOsdHeader button.headerBackButton {
-  margin-left: 30px !important;
+  display: inline-flex !important;
+  margin-left: 0 !important;
+  background: rgba(var(--flexoki-black-rgb), 0.35) !important;
+  border-radius: 50%;
+}
+
+.skinHeader.videoOsdHeader .paper-icon-button-light,
+.skinHeader.videoOsdHeader .paper-icon-button-light i.md-icon,
+.videoOsdBottom .osdIconButton,
+.videoOsdBottom .osdIconButton i.md-icon {
+  color: var(--flexoki-paper) !important;
 }
 
 .iconOsd.volumeOsd {
@@ -1646,6 +1702,19 @@ h2.upNextDialog-nextVideoText {
   background: var(--surface-translucent) !important;
 }
 
+/* The ALWAYS EXPANDED side menu (2c) only applies from 60em up; narrower
+   screens fall back to the auto-hiding menu. */
+@media not all and (min-width: 60em) {
+  :root {
+    --nav-rest-width: 5.5em;
+    --nav-rest-label-opacity: 0;
+    --nav-rest-label-size: 0;
+    --nav-rest-icon-size: 0;
+    --nav-rest-divider: var(--ui-border);
+    --nav-page-offset: 7rem;
+  }
+}
+
 @media (min-width: 40em) {
   .skinBody-withFullDrawer .page-windowScroll.withTabs,
   .skinBody-withFullDrawer .withTabs .padded-top-page,
@@ -1668,7 +1737,7 @@ h2.upNextDialog-nextVideoText {
   height: auto !important;
   min-height: 45px !important;
   box-sizing: content-box;
-  padding: 1em 1em 1em 7em !important;
+  padding: 1em 1em 1em var(--nav-page-offset) !important;
   margin: 0 auto;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
@@ -1713,7 +1782,7 @@ h2.upNextDialog-nextVideoText {
   .mainDrawer.drawer-open,
   .mainDrawer.drawer-docked,
   .mainDrawer.drawer-flyout {
-    width: 5.5em;
+    width: var(--nav-rest-width);
     padding: 1em 1.1em 1em;
     transition: 0.2s;
     z-index: 9999 !important;
@@ -1741,12 +1810,12 @@ h2.upNextDialog-nextVideoText {
 
   .mainDrawer.drawer-docked:not(.mainDrawer-mini) .emby-collapsible-title {
     opacity: 1;
-    font-size: 0;
+    font-size: var(--nav-rest-label-size);
     line-height: 15px;
     transition: 0.1s;
     width: 100%;
     min-width: 100%;
-    border-top: 1px solid var(--ui-border);
+    border-top: 1px solid var(--nav-rest-divider);
   }
 
   .mainDrawer.drawer-docked:not(.mainDrawer-mini):hover .emby-collapsible-title,
@@ -1772,8 +1841,8 @@ h2.upNextDialog-nextVideoText {
   }
 
   .mainDrawer.drawer-docked:not(.mainDrawer-mini) button.navMenuOption .navDrawerListItemBody {
-    opacity: 0;
-    font-size: 0;
+    opacity: var(--nav-rest-label-opacity);
+    font-size: var(--nav-rest-label-size);
     transition: 0.1s;
   }
 
@@ -1789,8 +1858,8 @@ h2.upNextDialog-nextVideoText {
 
   .mainDrawer.drawer-docked:not(.mainDrawer-mini) button.btnPinNavDrawer i,
   .mainDrawer.drawer-docked:not(.mainDrawer-mini) button.navDrawerCollapseButton i {
-    opacity: 0;
-    font-size: 0;
+    opacity: var(--nav-rest-label-opacity);
+    font-size: var(--nav-rest-icon-size);
     transition: 0.2s;
   }
 
@@ -1811,8 +1880,8 @@ h2.upNextDialog-nextVideoText {
 
   .mainDrawer.drawer-docked:not(.mainDrawer-mini) div[data-listtype="playlists"],
   .mainDrawer.drawer-docked:not(.mainDrawer-mini) div[data-listtype="collections"] {
-    opacity: 0;
-    font-size: 0;
+    opacity: var(--nav-rest-label-opacity);
+    font-size: var(--nav-rest-label-size);
     transition: 0.2s;
   }
 
@@ -1839,10 +1908,16 @@ h2.upNextDialog-nextVideoText {
     border: 1px solid var(--ui-border);
   }
 
+  /* Dialog content: flush left, with room on the right so fields and lock
+     buttons never sit under the dialog's scrollbar. */
   .dialogContentInner.padded-left.padded-right {
     padding-left: 0 !important;
-    padding-right: 0 !important;
+    padding-right: 1em !important;
     max-width: 99%;
+  }
+
+  .formDialogContent.scrollY {
+    scrollbar-gutter: stable;
   }
 }
 
@@ -1892,7 +1967,7 @@ h2.upNextDialog-nextVideoText {
   .page-withFullDrawer {
     left: 0 !important;
     inset-inline-start: 0 !important;
-    margin-left: 7rem !important;
+    margin-left: var(--nav-page-offset) !important;
   }
 }
 
@@ -2008,17 +2083,24 @@ form.verticalFieldItem.trackSelections .selectLabelText {
   user-select: text;
 }
 
-.verticalSection.verticalSection-cards.tagsSection .button-link,
-.verticalSection.verticalSection-cards.tagsSection .button-link:hover {
+/* Tag chips: solid raised surface with normal text, so they read clearly
+   over any backdrop; accent outline and text on hover. */
+.verticalSection.verticalSection-cards.tagsSection .button-link {
   padding: 5px 10px;
-  background: var(--surface-chip);
+  background: var(--bg-elevated) !important;
+  color: var(--tx-normal) !important;
   border: 1px solid var(--ui-border);
   margin-bottom: 5px;
   margin-right: 5px;
-  -webkit-backdrop-filter: blur(5em);
-  backdrop-filter: blur(5em);
   text-decoration: none;
-  border-radius: 0.6em;
+  border-radius: var(--ui-radius);
+}
+
+.verticalSection.verticalSection-cards.tagsSection .button-link:hover,
+.verticalSection.verticalSection-cards.tagsSection .button-link:focus-visible {
+  color: var(--theme-accent-text-color) !important;
+  border-color: var(--theme-primary-color);
+  text-decoration: none;
 }
 
 .verticalSection.verticalSection-cards.tagsSection h4.sectionTitle {
@@ -2718,12 +2800,60 @@ i.listItemIndicator.listItemPlayedIndicator.playedIndicator.md-icon {
 }
 
 @media (min-width: 50em) {
+  /* Media Info panel: as wide as its content (never wider than the page),
+     clear of the side menu, with the same 1.2em inset on every side. The
+     inner rows carry Emby's page padding, which is reset here. */
   div.verticalSection.audioVideoMediaInfo {
     -webkit-backdrop-filter: saturate(1) blur(3em);
     backdrop-filter: saturate(1) blur(3em);
     background: var(--bg-secondary) !important;
     border: 1px solid var(--ui-border);
     border-radius: 10px;
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: calc(100% - 3em);
+    margin: 0.5em 1.5em 0 !important;
+    padding: 1.2em !important;
+  }
+
+  div.verticalSection.audioVideoMediaInfo .sectionTitle {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* Emby ends every card row with a 68px spacer (::after borders), which
+     made the panel wider than its cards. */
+  div.verticalSection.audioVideoMediaInfo .detailMediaStreamsItemsContainer::after {
+    display: none !important;
+  }
+
+  div.verticalSection.audioVideoMediaInfo .detailMediaStreamsItemsContainer > .card {
+    margin: 0 0.75em 0 0 !important;
+  }
+
+  div.verticalSection.audioVideoMediaInfo .detailMediaStreamsItemsContainer > .card:last-child {
+    margin-right: 0 !important;
+  }
+
+  div.verticalSection.audioVideoMediaInfo .emby-scroller {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  div.verticalSection.audioVideoMediaInfo .padded-left,
+  div.verticalSection.audioVideoMediaInfo .padded-left-page {
+    padding-left: 0 !important;
+    padding-inline-start: 0 !important;
+  }
+
+  div.verticalSection.audioVideoMediaInfo .padded-right {
+    padding-right: 0 !important;
+    padding-inline-end: 0 !important;
+  }
+
+  div.verticalSection.audioVideoMediaInfo .mediaSource.emby-scrollbuttons-scroller .emby-scroller {
+    margin-top: 1em;
   }
 
   div.verticalSection.audioVideoMediaInfo .cardContent {
@@ -3071,8 +3201,11 @@ img.recordingDialog-img {
   border-bottom: 2px solid var(--theme-primary-color) !important;
 }
 
-/* ---- Group titles in settings (Maintenance Mode, Advanced, ...) ---------- */
-legend:not(.hide) {
+/* ---- Group titles in settings (Maintenance Mode, Advanced, ...) ----------
+   Form groups use <legend>; list pages such as Scheduled Tasks group their
+   rows under a muted h2 instead, so both get the same accent title. */
+legend:not(.hide),
+.sectionTitleContainer > h2.sectionTitle.secondaryText:not(.sectionTitle-cards) {
   color: var(--theme-accent-text-color) !important;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -3100,6 +3233,49 @@ legend:not(.hide) {
 
 .checkboxContainer-lockedfield:hover .chkLockedField:not(:checked) ~ .lockedfield-lockicon-unlock {
   color: var(--theme-accent-text-color) !important;
+}
+
+/* ---- Date and time pickers --------------------------------------------------
+   A Flexoki calendar icon in place of the browser's, muted at rest and accent
+   on hover. The picker popup follows the mode (color-scheme) and highlights
+   the chosen day in the accent (Chrome, Edge). Firefox keeps its own icon. */
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"],
+input[type="month"] {
+  color-scheme: inherit;
+  accent-color: var(--theme-primary-color);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="month"]::-webkit-calendar-picker-indicator {
+  background: var(--tx-muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E") center / 1.1em no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E") center / 1.1em no-repeat;
+  width: 1.3em;
+  height: 1.3em;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+input[type="time"]::-webkit-calendar-picker-indicator {
+  background: var(--tx-muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center / 1.1em no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center / 1.1em no-repeat;
+  width: 1.3em;
+  height: 1.3em;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover,
+input[type="month"]::-webkit-calendar-picker-indicator:hover,
+input[type="time"]::-webkit-calendar-picker-indicator:hover {
+  background: var(--theme-primary-color);
 }
 
 /* ---- Cancel / Delete buttons: red on hover ------------------------------- */
@@ -3160,7 +3336,7 @@ legend:not(.hide) {
 
 /* ---- Media info boxes: spaced out and tinted ----------------------------- */
 div.verticalSection.audioVideoMediaInfo .cardBox {
-  margin: 0 0.6em 1.2em 0 !important;
+  margin: 0 !important;
 }
 
 div.verticalSection.audioVideoMediaInfo .cardContent.mediaStreamPadder,
