@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.7)
+   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.8)
    Steph Ango's Flexoki palette (https://stephango.com/flexoki) with a custom
    Emby layout: drawer, header tabs, detail pages, OSD/player and dialogs.
 
@@ -570,6 +570,12 @@ span.checkboxLabel-lockedfield.checkboxLabel-lockedfield-standalone.checkboxLabe
   background: var(--input-bg) !important;
   color: var(--tx-normal) !important;
   border-color: var(--input-border) !important;
+}
+
+/* Lock button joined to a field: the field's own right border is the divider,
+   so drop Emby's extra left border (it drew a double line). */
+span.checkboxLabel-lockedfield.checkboxLabel-lockedfield-embeddedintofield.checkboxLabel {
+  border-left-width: 0 !important;
 }
 
 .emby-select-wrapper-inline-disabled {
@@ -1908,16 +1914,19 @@ h2.upNextDialog-nextVideoText {
     border: 1px solid var(--ui-border);
   }
 
-  /* Dialog content: flush left, with room on the right so fields and lock
-     buttons never sit under the dialog's scrollbar. */
+  /* Dialog content: the scroll area reaches into the dialog's right padding,
+     so its scrollbar sits in that margin. Fields and lock buttons keep a small
+     gap from the scrollbar and end about as far from the right edge as they
+     start from the left. */
   .dialogContentInner.padded-left.padded-right {
     padding-left: 0 !important;
-    padding-right: 1em !important;
+    padding-right: 0.4em !important;
     max-width: 99%;
   }
 
-  .formDialogContent.scrollY {
+  .dialog .formDialogContent.scrollY {
     scrollbar-gutter: stable;
+    margin-right: -14px !important;
   }
 }
 
@@ -3236,9 +3245,11 @@ legend:not(.hide),
 }
 
 /* ---- Date and time pickers --------------------------------------------------
-   A Flexoki calendar icon in place of the browser's, muted at rest and accent
-   on hover. The picker popup follows the mode (color-scheme) and highlights
-   the chosen day in the accent (Chrome, Edge). Firefox keeps its own icon. */
+   Chrome, Edge and Safari: a Flexoki calendar icon in place of the browser's,
+   muted at rest and accent on hover. The popup calendar itself is drawn by
+   the browser, so CSS can only switch it to light or dark (color-scheme);
+   its highlight color comes from the browser or OS. Firefox draws its own
+   icon and popup and offers no way to restyle them. */
 input[type="date"],
 input[type="datetime-local"],
 input[type="time"],
