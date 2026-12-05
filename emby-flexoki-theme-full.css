@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.9)
+   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.10)
    Steph Ango's Flexoki palette (https://stephango.com/flexoki) with a custom
    Emby layout: drawer, header tabs, detail pages, OSD/player and dialogs.
 
@@ -3297,6 +3297,34 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover,
 input[type="month"]::-webkit-calendar-picker-indicator:hover,
 input[type="time"]::-webkit-calendar-picker-indicator:hover {
   background: var(--theme-primary-color);
+}
+
+/* ---- Dashboard server header: Premiere badge and "up to date" check ------
+   Emby shows Premiere as a gold coin picture and the update status as a
+   green square. Swap the coin for the Material Symbols "workspace_premium"
+   badge in the accent, and put the check on the accent too. */
+.supporterIconContainer .supporterIcon img {
+  display: none !important;
+}
+
+.supporterIconContainer .supporterIcon::before {
+  content: "\e7af";
+  font-family: "Material Symbols Rounded";
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+  font-size: 1.9em;
+  line-height: 1;
+  color: var(--theme-accent-text-color);
+  transition: color 0.15s ease;
+}
+
+.supporterIconContainer .supporterIcon:hover::before {
+  color: var(--theme-primary-color);
+}
+
+.serverUpToDateCheckIcon {
+  background-color: var(--theme-primary-color) !important;
+  color: var(--flexoki-paper) !important;
+  border-radius: 0.35em !important;
 }
 
 /* ---- Cancel / Delete buttons: red on hover ------------------------------- */
