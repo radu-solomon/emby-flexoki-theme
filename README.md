@@ -10,7 +10,7 @@ This repo contains two themes:
 | File | What it does |
 | --- | --- |
 | `emby-flexoki-theme.css` | **Colors only.** Recolors Emby with the Flexoki palette and leaves Emby's layout alone. |
-| `emby-flexoki-theme-full.css` | **Colors + custom layout.** Flexoki colors plus a reworked layout: mini drawer that expands on hover, pill-shaped header tabs, reordered detail pages, played ribbons on posters, and restyled video OSD, up next and skip intro dialogs. |
+| `emby-flexoki-theme-full.css` | **Colors + custom layout.** Flexoki colors plus a reworked layout: side menu that expands on hover (or stays expanded), pill-shaped header tabs, reordered detail pages, played ribbons on posters, and restyled video OSD, up next and skip intro dialogs. |
 
 Use one file, not both.
 
@@ -33,16 +33,20 @@ Notes:
 
 To remove the theme, clear the Custom CSS box, save and hard-refresh.
 
-## Choosing colors (full layout theme)
+## Choosing colors and side menu (full layout theme)
 
-`emby-flexoki-theme-full.css` ships with **light mode + red accent** active.
-To change it, edit section 2 of the file before pasting it into Emby:
+`emby-flexoki-theme-full.css` ships with **light mode + red accent** and an
+**auto-hiding side menu** active. To change them, edit section 2 of the file
+before pasting it into Emby:
 
 - **2a. Mode:** leave exactly one of `LIGHT` or `DARK` uncommented.
 - **2b. Accent:** leave exactly one of `RED`, `ORANGE`, `PURPLE` or `CYAN` uncommented.
+- **2c. Side menu:** leave exactly one of `AUTO-HIDE` (icons only, expands on
+  hover) or `ALWAYS EXPANDED` (icons and labels always shown, page moves over)
+  uncommented. The expanded menu applies on screens 60em (about 960px) and wider.
 
-A block is commented out when it is wrapped in `/*` and `*/`. That gives eight
-combinations; everything else in the file follows these variables.
+A block is commented out when it is wrapped in `/*` and `*/`. Everything else in
+the file follows these variables.
 
 ## Credits
 
