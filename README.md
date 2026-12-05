@@ -48,6 +48,20 @@ before pasting it into Emby:
 A block is commented out when it is wrapped in `/*` and `*/`. Everything else in
 the file follows these variables.
 
+## Changing the font (full layout theme)
+
+The full theme uses [Geom](https://fonts.google.com/specimen/Geom). To try
+another Google font, change two lines at the top of the file:
+
+1. The `@import` line: replace `family=Geom:ital,wght@0,300..900;1,300..900`
+   with the new family, for example `family=Inter:wght@400;500;600;700`.
+2. In section 1, put the new name first in `--font-content`, for example
+   `--font-content: "Inter", -apple-system, ...`.
+
+Fonts that suit the theme: **Inter**, **Figtree**, **Manrope**, **DM Sans**,
+**Plus Jakarta Sans**, **Outfit**, **Onest**, **IBM Plex Sans** and
+**Atkinson Hyperlegible Next**.
+
 ## Credits
 
 - Color palette: [Flexoki](https://stephango.com/flexoki) by
