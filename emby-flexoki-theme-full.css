@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.11)
+   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.12)
    Steph Ango's Flexoki palette (https://stephango.com/flexoki) with a custom
    Emby layout: drawer, header tabs, detail pages, OSD/player and dialogs.
 
@@ -1774,13 +1774,34 @@ h2.upNextDialog-nextVideoText {
   border-bottom: 1px solid var(--ui-border);
 }
 
+/* Home row titles (Continue Watching, My Media, Latest ...): bold, larger
+   and in the accent text color so each row is easy to find. The
+   !important color outranks the neutral .sectionTitle rule in section 11;
+   the "see all" title is a link button, so it gets the color too. */
+.homeSectionsContainer h2.sectionTitle-cards,
+.homeSectionsContainer .sectionTitleTextButton,
+.homeSectionsContainer .sectionTitleTextButton h2,
+.homeSectionsContainer .sectionTitleMoreIcon {
+  color: var(--theme-accent-text-color) !important;
+}
+
+.homeSectionsContainer h2.sectionTitle-cards {
+  font-size: 1.2em !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+}
+
+/* My Media wraps into rows on wide screens; space the rows apart. row-gap
+   only applies between wrapped rows, so single scrolling rows are unchanged. */
+.homeSectionsContainer .itemsContainer-finepointerwrap {
+  row-gap: 1.4em;
+}
+
 @media (min-width: 50em) {
   .homeSectionsContainer h2.sectionTitle-cards {
-    font-size: 0.97em;
-    font-weight: 500;
-    color: var(--tx-normal);
+    font-size: 1.35em !important;
     margin-top: 0.4em !important;
-    margin-bottom: 0.3em !important;
+    margin-bottom: 0.5em !important;
     margin-left: 10px !important;
     font-family: var(--font-content);
   }
