@@ -44,10 +44,6 @@ before pasting it into Emby:
 - **2c. Side menu:** leave exactly one of `AUTO-HIDE` (icons only, expands on
   hover) or `ALWAYS EXPANDED` (icons and labels always shown, page moves over)
   uncommented. The expanded menu applies on screens 60em (about 960px) and wider.
-- **2f. Library images in the side menu (optional):** Emby only shows a
-  library-type icon there. To show a library's own image, copy the example
-  line once per library and fill in its id (open the library; the address ends
-  in `parentId=<id>`). Libraries without a line keep their icon.
 
 A block is commented out when it is wrapped in `/*` and `*/`. Everything else in
 the file follows these variables.

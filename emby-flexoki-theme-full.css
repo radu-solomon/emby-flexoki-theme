@@ -405,21 +405,6 @@
   --footer-blur-background: var(--surface-translucent);
 }
 
-/* ---- 2f. LIBRARY IMAGES IN THE SIDE MENU (optional) -----------------------
-   Emby's side menu only shows a library-type icon, and CSS cannot look up
-   a library's image by itself. To show a library's own image instead, copy
-   the example below once per library and put the library's id in both
-   places. To find an id, open the library: the page address ends in
-   "parentId=<id>". Libraries without a line keep their icon. If Emby sits
-   behind a reverse proxy under a sub-path (e.g. /emby-server/), start the
-   url with that path. */
-
-/*
-.mainDrawer .navMenuOption[data-id="3"] {
-  --nav-library-image: url("/emby/Items/3/Images/Primary?maxWidth=160");
-}
-*/
-
 /* --------------------------------------------------------------------------
    3. GLOBAL BACKDROP, TYPOGRAPHY & BASE SURFACES
    -------------------------------------------------------------------------- */
@@ -665,21 +650,6 @@ button.headerBackButton.hide,
 
 .navDrawerListItemImageContainer {
   margin: 5px 0;
-}
-
-/* Library images set in 2f: drawn over the icon, which stays underneath
-   for libraries without one (the layer is then empty). */
-.mainDrawer .navDrawerListItemImageContainer {
-  position: relative;
-}
-
-.mainDrawer .navDrawerListItemImageContainer::after {
-  content: "";
-  position: absolute;
-  inset: 0.2em;
-  border-radius: 0.45em;
-  background: var(--nav-library-image, none) center / cover no-repeat;
-  pointer-events: none;
 }
 
 .mainDrawer a.btnNavDrawerLogo {
