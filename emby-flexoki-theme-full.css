@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.10)
+   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.11)
    Steph Ango's Flexoki palette (https://stephango.com/flexoki) with a custom
    Emby layout: drawer, header tabs, detail pages, OSD/player and dialogs.
 
@@ -89,7 +89,9 @@
   --flexoki-yellow-400: #D0A215;
   --flexoki-yellow-600: #AD8301;
   --flexoki-green-400: #879A39;
+  --flexoki-green-500: #768D21;
   --flexoki-green-600: #66800B;
+  --flexoki-green-700: #536907;
 
   /* Blue & Magenta */
   --flexoki-blue-400: #4385BE;
@@ -148,6 +150,7 @@
   --row-alt-bg: var(--flexoki-100);
   --row-hover-bg: var(--flexoki-150);
   --table-header-bg: rgba(var(--accent-600-rgb), 0.12);
+  --confirm-hover-bg: var(--flexoki-green-700);
   --scrollbar-thumb: var(--flexoki-300);
   --guide-tint: 0.14;
   --guide-chip-text: var(--flexoki-paper);
@@ -201,6 +204,7 @@
   --row-alt-bg: var(--flexoki-900);
   --row-hover-bg: var(--flexoki-850);
   --table-header-bg: rgba(var(--accent-400-rgb), 0.16);
+  --confirm-hover-bg: var(--flexoki-green-500);
   --scrollbar-thumb: var(--flexoki-700);
   --guide-tint: 0.22;
   --guide-chip-text: var(--flexoki-black);
@@ -323,6 +327,12 @@
      accent, so "danger" never looks like a normal action */
   --danger-bg: var(--flexoki-red-600);
   --danger-text: var(--flexoki-paper);
+
+  /* Confirm buttons (Save, OK, Sign In) in dialogs and forms: Flexoki green
+     in every accent, the "go" twin of the red Cancel. Hover goes darker in
+     light mode and lighter in dark mode (set in 2a). */
+  --confirm-bg: var(--flexoki-green-600);
+  --confirm-text: var(--flexoki-paper);
 
   /* Repeats/reruns in the TV guide stay neutral */
   --guide-repeat-rgb: 135, 133, 128;
@@ -3034,6 +3044,13 @@ img.recordingDialog-img {
   overflow: hidden !important;
 }
 
+/* Boxed cards (libraries, image editor, devices, plugins) have a border and
+   footer, so wrapped rows would touch. A bottom margin on the box puts a gap
+   between rows; it sits inside the card, so Emby's virtual grid measures it. */
+.card:not(.bannerCard) .cardBox.visualCardBox {
+  margin-bottom: 0.9em !important;
+}
+
 .card:not(.bannerCard) .cardImageContainer {
   margin: 0 !important;
   padding: 0 !important;
@@ -3344,6 +3361,34 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
 .btnDeleteItem:hover .detailButton-icon,
 .btnDeleteItem:hover .detailButton-content {
   color: var(--danger-text) !important;
+}
+
+/* ---- Save / OK buttons: green ---------------------------------------------
+   Primary buttons are raised, so the raised rule painted them the same
+   color as the dialog footer bar. Green sets them apart and pairs with the
+   red Cancel. The header's "Get Emby Premiere" button is also a submit
+   button but not a confirm, so it keeps its own look. */
+.emby-button.button-submit:not(.btnHeaderPremiere),
+.emby-button.raised.button-submit:not(.btnHeaderPremiere),
+.btnOption[data-id="ok"],
+.formDialogFooterItem[data-id="ok"] {
+  background: var(--confirm-bg) !important;
+  border-color: var(--confirm-bg) !important;
+  color: var(--confirm-text) !important;
+}
+
+.emby-button.button-submit:not(.btnHeaderPremiere):hover,
+.emby-button.button-submit:not(.btnHeaderPremiere):focus-visible,
+.btnOption[data-id="ok"]:hover,
+.formDialogFooterItem[data-id="ok"]:hover {
+  background: var(--confirm-hover-bg) !important;
+  border-color: var(--confirm-hover-bg) !important;
+  color: var(--confirm-text) !important;
+}
+
+.emby-button.button-submit:not(.btnHeaderPremiere) .md-icon,
+.emby-button.button-submit:not(.btnHeaderPremiere) .button-text {
+  color: var(--confirm-text) !important;
 }
 
 /* ---- Card action buttons: no grey disc behind the icons ------------------
