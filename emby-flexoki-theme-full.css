@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.12)
+   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.13)
    Steph Ango's Flexoki palette (https://stephango.com/flexoki) with a custom
    Emby layout: drawer, header tabs, detail pages, OSD/player and dialogs.
 
@@ -322,6 +322,9 @@
 
   /* Corner radius shared by cards, menu selections and tabs (Emby's card radius) */
   --ui-radius: 0.6em;
+
+  /* Space between rows of cards in every multi-row grid */
+  --grid-row-gap: 1.4em;
 
   /* Destructive buttons (Cancel, Delete) on hover: Flexoki red in every
      accent, so "danger" never looks like a normal action */
@@ -1791,12 +1794,6 @@ h2.upNextDialog-nextVideoText {
   letter-spacing: 0.01em;
 }
 
-/* My Media wraps into rows on wide screens; space the rows apart. row-gap
-   only applies between wrapped rows, so single scrolling rows are unchanged. */
-.homeSectionsContainer .itemsContainer-finepointerwrap {
-  row-gap: 1.4em;
-}
-
 @media (min-width: 50em) {
   .homeSectionsContainer h2.sectionTitle-cards {
     font-size: 1.35em !important;
@@ -3065,11 +3062,23 @@ img.recordingDialog-img {
   overflow: hidden !important;
 }
 
-/* Boxed cards (libraries, image editor, devices, plugins) have a border and
-   footer, so wrapped rows would touch. A bottom margin on the box puts a gap
-   between rows; it sits inside the card, so Emby's virtual grid measures it. */
-.card:not(.bannerCard) .cardBox.visualCardBox {
-  margin-bottom: 0.9em !important;
+/* Row gap for every multi-row card grid (library items, collections,
+   genres, tags, favorites, folders, library management, image editor,
+   plugins...). The rule above zeroes Emby's own card margins, which is
+   what used to space the rows, so rows touched. Emby lays these grids out
+   three ways, and each needs its own form of the same gap:
+   - vertical grids (.vertical-wrap): a bottom margin on the card box. It
+     sits inside the card, so Emby's virtual grid measures it;
+   - multi-row horizontal grids (.itemsContainer-horizontalgrid): same;
+   - rows that wrap on wide screens (My Media and similar home rows): a
+     flex row-gap, which only applies between wrapped rows. */
+.vertical-wrap > .card:not(.bannerCard) > .cardBox,
+.itemsContainer-horizontalgrid > .card:not(.bannerCard) > .cardBox {
+  margin-bottom: var(--grid-row-gap) !important;
+}
+
+.itemsContainer-finepointerwrap {
+  row-gap: var(--grid-row-gap);
 }
 
 .card:not(.bannerCard) .cardImageContainer {
