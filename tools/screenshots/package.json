@@ -1,0 +1,11 @@
+{
+  "name": "emby-flexoki-screenshots",
+  "private": true,
+  "description": "Signs in to Emby and screenshots the home, library, movie and actor screens",
+  "scripts": {
+    "shots": "node screenshots.js"
+  },
+  "dependencies": {
+    "playwright": "^1.63.0"
+  }
+}

@@ -62,6 +62,12 @@ Fonts that suit the theme: **Inter**, **Figtree**, **Geom** (the previous defaul
 **Plus Jakarta Sans**, **Outfit**, **Onest**, **IBM Plex Sans** and
 **Atkinson Hyperlegible Next**.
 
+## Taking screenshots
+
+[`tools/screenshots`](tools/screenshots) has a Playwright script that signs in to
+Emby and saves screenshots of the home, library, movie details and actor screens.
+See its [README](tools/screenshots/README.md) for setup and options.
+
 ## Credits
 
 - Color palette: [Flexoki](https://stephango.com/flexoki) by
