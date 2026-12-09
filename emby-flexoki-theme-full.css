@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.15)
+   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.16)
    Steph Ango's Flexoki palette (https://stephango.com/flexoki) with a custom
    Emby layout: drawer, header tabs, detail pages, OSD/player and dialogs.
 
@@ -340,6 +340,11 @@
 
   /* Repeats/reruns in the TV guide stay neutral */
   --guide-repeat-rgb: 135, 133, 128;
+
+  /* Sign-in screen: Manual Login and Forgot Password are a light circle
+     with a dark icon in both modes */
+  --login-action-bg: var(--flexoki-paper);
+  --login-action-icon: var(--flexoki-black);
 }
 
 /* ---- 2e. EMBY THEME BRIDGE ------------------------------------------------
@@ -444,12 +449,54 @@ body, .page, .mainAnimatedPages {
   font-family: var(--font-content) !important;
 }
 
-#loginPage .card:hover .cardImageContainer {
+/* ---- Sign-in screen (user picker) -----------------------------------------
+   Emby 4.8+ renders it as .view-startup-login (#loginPage on older servers).
+   The title and the row of users sit in the vertical middle of the page;
+   avatars, default user icons, Manual Login and Forgot Password are all
+   circles. The two action tiles are the cards without a user-name button. */
+.view-startup-login .scrollSlider {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+
+.view-startup-login .scrollSlider > .itemsContainer {
+  flex-grow: 0 !important;
+}
+
+#loginPage .card .cardImageContainer,
+.view-startup-login .card .cardContent {
+  border-radius: 50% !important;
+  overflow: hidden;
+}
+
+.view-startup-login .card .cardImage {
+  object-fit: cover;
+}
+
+.view-startup-login .cardBox:not(:has(.cardTextActionButton)) .cardContent {
+  background: var(--login-action-bg) !important;
+}
+
+.view-startup-login .cardBox:not(:has(.cardTextActionButton)) .cardImageIcon {
+  color: var(--login-action-icon) !important;
+}
+
+/* No play overlay here, so keep the icons visible on hover (section 10
+   hides them on other cards) */
+.view-startup-login .card:hover .cardImageIcon,
+.view-startup-login .card:focus-within .cardImageIcon {
+  opacity: 1 !important;
+}
+
+#loginPage .card:hover .cardImageContainer,
+.view-startup-login .card:hover .cardContent {
   border: 2px solid var(--theme-primary-color) !important;
   box-shadow: 0 0 20px var(--retro-glow) !important;
 }
 
-#loginPage .cardText {
+#loginPage .cardText,
+.view-startup-login .cardText {
   font-family: var(--font-content) !important;
 }
 
