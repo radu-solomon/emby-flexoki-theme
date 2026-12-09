@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.14)
+   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.15)
    Steph Ango's Flexoki palette (https://stephango.com/flexoki) with a custom
    Emby layout: drawer, header tabs, detail pages, OSD/player and dialogs.
 
@@ -455,10 +455,6 @@ body, .page, .mainAnimatedPages {
 
 .itemsContainer-finepointerwrap {
   flex-wrap: wrap !important;
-}
-
-.backdropCard {
-  min-width: 320px !important;
 }
 
 /* Convenience: a tall editor for this very Custom CSS field in the dashboard */
@@ -3047,14 +3043,13 @@ img.recordingDialog-img {
   object-fit: cover;
 }
 
-/* Restore horizontal spacing between cards while keeping image & border flush */
-.card {
-  margin-left: 0.45em !important;
-  margin-right: 0.45em !important;
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-}
-
+/* Card spacing. Emby sizes every card as (row width / cards per row), as a
+   border-box with no margin, and spaces cards with the card box's own side
+   margin, which sits inside that width. So .card must keep no margin: a
+   margin there makes N cards wider than the row, the last one wraps, and
+   an empty column is left on the right (My Media, library grids...).
+   Only the vertical margins of the card box are reset here; the row gap
+   below replaces them. Image & border stay flush (no padding). */
 .card:not(.bannerCard) .cardBox {
   padding: 0 !important;
   margin-top: 0 !important;
