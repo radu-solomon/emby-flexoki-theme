@@ -43,9 +43,9 @@ Options:
 | `--password <pw>` | `EMBY_PASSWORD` | Password, if not set in the environment |
 | `--url <url>` | `http://emby.calypso.home.arpa` | Emby server address |
 | `--user <name>` | `Movies` | User to sign in as |
-| `--library <name>` | `Movies` | Library to capture; must be on the home screen's My Media row |
+| `--library <name>` | `Cartoons` | Library to capture; must be on the home screen's My Media row |
 | `--out <dir>` | `./screenshots` | Folder for the PNG files (overwritten each run) |
-| `--viewport <WxH>` | `1440x900` | Browser window size |
+| `--viewport <WxH>` | `1920x1080` | Browser window size |
 | `--headed` | off | Show the browser window while it runs |
 
 Movie and actor names are looked up with Emby's search, so case doesn't matter.
