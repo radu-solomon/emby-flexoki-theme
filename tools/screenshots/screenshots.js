@@ -128,7 +128,21 @@ async function main() {
     // only look inside the screen that is currently shown.
     const shown = (view) => page.locator(`.view${view}:not(.page-hidden)`);
     const shoot = async (file) => {
+      // Move the mouse off the content so no card shows its hover state.
+      await page.mouse.move(opts.viewport.width / 2, 1);
       await page.waitForLoadState('networkidle');
+      // Emby lazy-loads images, so wait for every image in view to finish.
+      await page.waitForFunction(
+        () =>
+          [...document.querySelectorAll('.view:not(.page-hidden) img')]
+            .filter((img) => {
+              const r = img.getBoundingClientRect();
+              return r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+            })
+            .every((img) => img.complete),
+        null,
+        { timeout: 60000 },
+      );
       const target = path.join(opts.out, file);
       // Finish fade-in animations so sections are not caught half-faded.
       await page.screenshot({ path: target, animations: 'disabled' });
