@@ -96,9 +96,10 @@ async function main() {
   const web = `${opts.url}/web/index.html`;
 
   const browser = await chromium.launch({ headless: !opts.headed });
+  const context = await browser.newContext({ viewport: opts.viewport });
+  const page = await context.newPage();
+  fs.mkdirSync(opts.out, { recursive: true });
   try {
-    const context = await browser.newContext({ viewport: opts.viewport });
-    const page = await context.newPage();
 
     // Find the movie and actor ids first, through Emby's REST API.
     const apiGet = await signInToApi(context.request, opts);
@@ -114,9 +115,15 @@ async function main() {
     await username.fill(opts.user);
     await page.getByLabel('Password').fill(opts.password);
     await page.getByRole('button', { name: 'Sign In' }).click();
+
+    // Users with a profile PIN get asked whether to require it when returning
+    // to the app. Answer No, so this browser's setting doesn't change.
+    const pinPrompt = page.locator('.dialog', { hasText: 'Profile PIN' }).getByRole('button', { name: 'No', exact: true });
+    const atHome = page.locator('.view-home-home:not(.page-hidden)');
+    await pinPrompt.or(atHome).first().waitFor();
+    if (await pinPrompt.isVisible()) await pinPrompt.click();
     await page.waitForFunction(() => location.hash.startsWith('#!/home'));
 
-    fs.mkdirSync(opts.out, { recursive: true });
     // Emby keeps earlier screens in the page with a page-hidden class, so
     // only look inside the screen that is currently shown.
     const shown = (view) => page.locator(`.view${view}:not(.page-hidden)`);
@@ -144,6 +151,14 @@ async function main() {
       await shown('.view-item-item').getByRole('heading', { level: 1, name: item.Name, exact: true }).waitFor();
       await shoot(file);
     }
+  } catch (err) {
+    // Save what the browser showed when it failed, to see what went wrong.
+    if (page.url() !== 'about:blank') {
+      const target = path.join(opts.out, 'error.png');
+      await page.screenshot({ path: target }).catch(() => {});
+      err.message += `\nPage was at: ${page.url()}\nScreenshot of the failure: ${target}`;
+    }
+    throw err;
   } finally {
     await browser.close();
   }
