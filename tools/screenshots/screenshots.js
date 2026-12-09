@@ -19,9 +19,9 @@ Required:
 Options:
   --url <url>           Emby server address (default: http://emby.calypso.home.arpa)
   --user <name>         User to sign in as (default: Movies)
-  --library <name>      Library to capture (default: Movies)
+  --library <name>      Library to capture (default: Cartoons)
   --out <dir>           Folder for the PNG files (default: ./screenshots)
-  --viewport <WxH>      Browser window size (default: 1440x900)
+  --viewport <WxH>      Browser window size (default: 1920x1080)
   --headed              Show the browser window while it runs
   -h, --help            Show this help`;
 
@@ -31,11 +31,11 @@ function parseOptions() {
       url: { type: 'string', default: 'http://emby.calypso.home.arpa' },
       user: { type: 'string', default: 'Movies' },
       password: { type: 'string' },
-      library: { type: 'string', default: 'Movies' },
+      library: { type: 'string', default: 'Cartoons' },
       movie: { type: 'string' },
       actor: { type: 'string' },
       out: { type: 'string', default: 'screenshots' },
-      viewport: { type: 'string', default: '1440x900' },
+      viewport: { type: 'string', default: '1920x1080' },
       headed: { type: 'boolean', default: false },
       help: { type: 'boolean', short: 'h', default: false },
     },
