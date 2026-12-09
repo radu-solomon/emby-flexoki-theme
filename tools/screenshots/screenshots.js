@@ -115,6 +115,13 @@ async function main() {
     await username.fill(opts.user);
     await page.getByLabel('Password').fill(opts.password);
     await page.getByRole('button', { name: 'Sign In' }).click();
+
+    // Users with a profile PIN get asked whether to require it when returning
+    // to the app. Answer No, so this browser's setting doesn't change.
+    const pinPrompt = page.locator('.dialog', { hasText: 'Profile PIN' }).getByRole('button', { name: 'No', exact: true });
+    const atHome = page.locator('.view-home-home:not(.page-hidden)');
+    await pinPrompt.or(atHome).first().waitFor();
+    if (await pinPrompt.isVisible()) await pinPrompt.click();
     await page.waitForFunction(() => location.hash.startsWith('#!/home'));
 
     // Emby keeps earlier screens in the page with a page-hidden class, so
