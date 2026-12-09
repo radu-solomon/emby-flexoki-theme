@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.13)
+   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.14)
    Steph Ango's Flexoki palette (https://stephango.com/flexoki) with a custom
    Emby layout: drawer, header tabs, detail pages, OSD/player and dialogs.
 
@@ -312,7 +312,8 @@
   --theme-accent-text-color-darkbg: var(--accent-400);
   --theme-accent-text-color-lightbg: var(--accent-600);
 
-  /* Selected top-menu / view-menu tab */
+  /* Tab bars, everywhere (section 11): unselected text, selected pill */
+  --tab-text: var(--tx-muted);
   --tab-active-bg: var(--theme-primary-color);
   --tab-active-text: var(--flexoki-paper);
 
@@ -567,10 +568,9 @@ textarea.txtCustomCss {
   color: var(--tx-muted);
 }
 
-/* Pill-shaped top menu tabs (active colors: see section 11) */
+/* Pill-shaped top menu tabs (colors: see section 11) */
 .headerMiddle .emby-tab-button,
 .headerMiddle.sectionTabs .emby-tab-button {
-  color: var(--tx-normal);
   border-radius: var(--ui-radius);
 }
 
@@ -1437,8 +1437,8 @@ span.osd-endsat {
 
 .videoosd-tab-button:hover,
 .videoosd-tab-button.emby-tab-button-active {
-  background: var(--theme-primary-color) !important;
-  color: var(--tx-inverse) !important;
+  background: var(--tab-active-bg) !important;
+  color: var(--tab-active-text) !important;
 }
 
 .videoosd-bottom-with-opentab {
@@ -1457,8 +1457,8 @@ span.osd-endsat {
 }
 
 .videoosd-bottom-with-opentab .videoosd-tab-button.emby-tab-button-active {
-  background: var(--theme-primary-color);
-  color: var(--tx-inverse) !important;
+  background: var(--tab-active-bg);
+  color: var(--tab-active-text) !important;
   border: 2px solid transparent;
   text-decoration: none !important;
   overflow: hidden !important;
@@ -3646,39 +3646,35 @@ div.verticalSection.audioVideoMediaInfo .mediaStreamPadder {
   color: inherit !important;
 }
 
-/* Selected tab, everywhere: accent fill + light text */
-.emby-tab-button-active,
-.emby-tab-button[aria-selected="true"] {
-  background-color: var(--tab-active-bg) !important;
-  color: var(--tab-active-text) !important;
+/* Tabs, everywhere: header tabs (Home/Favorites, library views, settings
+   pages), search result tabs (Top Results/Movies/People...) and the docked
+   bottom bar on phones. Unselected tabs use muted text; the selected tab is
+   an accent pill with light text, icons and labels included. Emby puts
+   .secondaryText on most tab buttons and an accent text color on the docked
+   bar, so the selectors carry an html prefix to outrank those rules. The video
+   player's tabs keep their own shape (section 6) but use the same tokens. */
+html .emby-tab-button {
+  color: var(--tab-text) !important;
 }
 
-/* Header and view-menu tabs also drop Emby's own background image and
-   pseudo-element highlight */
-.skinHeader .headerMiddle .emby-tab-button.emby-tab-button-active,
-.skinHeader .headerMiddle .emby-tab-button[aria-selected="true"],
-.headerMiddle.sectionTabs.headerMiddle-withSectionTabs .emby-tab-button.emby-tab-button-active,
-.headerMiddle.sectionTabs.headerMiddle-withSectionTabs .emby-tab-button[aria-selected="true"],
-.tabs-viewmenubar .emby-tab-button.emby-tab-button-active,
-.tabs-viewmenubar .emby-tab-button[aria-selected="true"] {
+html .emby-tab-button.emby-tab-button-active,
+html .emby-tab-button.emby-tab-button[aria-selected="true"] {
   background: var(--tab-active-bg) !important;
   color: var(--tab-active-text) !important;
+  border-radius: var(--ui-radius);
 }
 
-.skinHeader .headerMiddle .emby-tab-button.emby-tab-button-active::before,
-.skinHeader .headerMiddle .emby-tab-button[aria-selected="true"]::before,
-.skinHeader .headerMiddle .emby-tab-button.emby-tab-button-active::after,
-.skinHeader .headerMiddle .emby-tab-button[aria-selected="true"]::after,
-.tabs-viewmenubar .emby-tab-button.emby-tab-button-active::before,
-.tabs-viewmenubar .emby-tab-button[aria-selected="true"]::before {
+html .emby-tab-button.emby-tab-button-active *,
+html .emby-tab-button.emby-tab-button[aria-selected="true"] * {
+  color: inherit !important;
+}
+
+/* Drop Emby's own pseudo-element highlight behind the selected tab */
+html .emby-tab-button.emby-tab-button-active::before,
+html .emby-tab-button.emby-tab-button-active::after,
+html .emby-tab-button.emby-tab-button[aria-selected="true"]::before,
+html .emby-tab-button.emby-tab-button[aria-selected="true"]::after {
   background: transparent !important;
-}
-
-.skinHeader .headerMiddle .emby-tab-button.emby-tab-button-active .emby-button-foreground,
-.skinHeader .headerMiddle .emby-tab-button[aria-selected="true"] .emby-button-foreground,
-.tabs-viewmenubar .emby-tab-button.emby-tab-button-active .emby-button-foreground,
-.tabs-viewmenubar .emby-tab-button[aria-selected="true"] .emby-button-foreground {
-  color: var(--tab-active-text) !important;
 }
 
 /* Header action icons & drawer search */
