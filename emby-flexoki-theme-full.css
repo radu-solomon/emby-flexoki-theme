@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.16)
+   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.17)
    Steph Ango's Flexoki palette (https://stephango.com/flexoki) with a custom
    Emby layout: drawer, header tabs, detail pages, OSD/player and dialogs.
 
@@ -3147,6 +3147,20 @@ img.recordingDialog-img {
   height: 100% !important;
   object-fit: cover !important;
   display: block !important;
+}
+
+/* Folder cards (a library's Folders tab, folder browsing). Emby draws a
+   folder shape (with a tab on top) behind the card and insets the image in
+   it (90% wide, pushed down and right). The rule above makes the image full
+   size but keeps that offset, so it got cut off on the right and bottom.
+   Make the poster fill the card like every other poster; folders without
+   an image keep Emby's folder shape and icon. */
+.card:not(.bannerCard) .cardImage-folder {
+  inset: 0 !important;
+}
+
+.card:not(.bannerCard) .cardBox:has(.cardImage-folder) .cardFolderVisual {
+  display: none !important;
 }
 
 /* --------------------------------------------------------------------------
