@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.17)
+   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.18)
    Steph Ango's Flexoki palette (https://stephango.com/flexoki) with a custom
    Emby layout: drawer, header tabs, detail pages, OSD/player and dialogs.
 
@@ -2353,14 +2353,6 @@ form.verticalFieldItem.trackSelections .selectLabelText {
   max-height: 900px;
 }
 
-.peopleItemsContainer .card-hoverable:hover .cardOverlayContainer {
-  border: 2px solid var(--theme-primary-color);
-  box-sizing: border-box;
-  border-radius: 2%;
-  width: 200px !important;
-  height: 300px !important;
-}
-
 .verticalSection.peopleSection .peopleItemsContainer {
   margin-left: -10px;
 }
@@ -2383,6 +2375,15 @@ div.peopleSection .cardPadder-portrait {
   max-height: 300px;
   margin: 0 auto 5px !important;
   padding-bottom: 0px;
+}
+
+/* The hover overlay shares the padder class but is absolutely positioned, so
+   the fixed vw size above made it taller than the photo and its accent border
+   wrapped the actor's name. Size it like the photo instead. */
+div.peopleSection .cardOverlayContainer.cardPadder-portrait {
+  width: 100%;
+  height: auto;
+  bottom: auto;
 }
 
 .peopleItemsContainer .coveredImage {
