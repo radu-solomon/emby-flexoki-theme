@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.18)
+   EMBY FLEXOKI + CUSTOM LAYOUT THEME (v2.19)
    Steph Ango's Flexoki palette (https://stephango.com/flexoki) with a custom
    Emby layout: drawer, header tabs, detail pages, OSD/player and dialogs.
 
@@ -3196,6 +3196,42 @@ img.recordingDialog-img {
 
 .detail-mediaInfoPrimary > .mediaInfoItem.mediaInfoItem-border span {
   color: inherit !important;
+}
+
+/* The genre item holds its own chip links (joined by ", "), so it gets no
+   chip of its own: no box around the chips. The commas are hidden (the
+   text is made transparent) and their width becomes the gap between chips. */
+.detailPagePrimaryContainer .mediaInfoItems > .mediaInfoItem:has(> a),
+.detail-mediaInfoPrimary > .mediaInfoItem:has(> a),
+.detail-mediaInfoSecondary > .mediaInfoItem:has(> a) {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: transparent !important;
+  flex-wrap: wrap;
+  row-gap: 0.4em;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.detailPagePrimaryContainer .mediaInfoItems > .mediaInfoItem:has(> a) > a,
+.detail-mediaInfoPrimary > .mediaInfoItem:has(> a) > a,
+.detail-mediaInfoSecondary > .mediaInfoItem:has(> a) > a {
+  color: var(--tx-normal) !important;
+  padding: 0.15em 0.6em;
+  margin: 0 0.15em 0 0;
+  border-radius: 0.4em;
+  text-decoration: none;
+}
+
+.detailPagePrimaryContainer .mediaInfoItems > .mediaInfoItem:has(> a) > a:hover,
+.detail-mediaInfoPrimary > .mediaInfoItem:has(> a) > a:hover,
+.detail-mediaInfoSecondary > .mediaInfoItem:has(> a) > a:hover,
+.detailPagePrimaryContainer .mediaInfoItems > .mediaInfoItem:has(> a) > a:focus-visible,
+.detail-mediaInfoPrimary > .mediaInfoItem:has(> a) > a:focus-visible,
+.detail-mediaInfoSecondary > .mediaInfoItem:has(> a) > a:focus-visible {
+  color: var(--theme-accent-text-color) !important;
+  border-color: var(--theme-primary-color);
 }
 
 .starRatingContainer .starIcon,
